@@ -36,6 +36,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-s
 .step{font-size:14px;font-weight:700;color:var(--pri);margin:0 0 4px}
 .ex{background:#fff8d6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
 .p{display:inline-block}
+.nw{white-space:nowrap}
 h1{font-size:clamp(22px,6.4vw,28px);line-height:1.35;margin:0 0 6px;text-wrap:balance;word-break:auto-phrase}
 .lead{margin:0 0 16px;color:var(--sub);font-size:15px}
 .opts{display:grid;gap:10px}
@@ -170,6 +171,7 @@ function back() {
 $("back").addEventListener("click", back);
 
 const ph = t => '<span class="p">' + esc(t).split("|").join('</span><span class="p">') + "</span>";
+const nwn = t => esc(t).replace(/(約?\d[\d,.]*(?:年\d+か月|年|か月|円|%)?)/g, '<span class="nw">$1</span>');
 const nm = k => (SHORT[k] || "").replace(/\|/g, "");
 const opt = (val, title, sub, ico) => `<button type="button" class="opt" data-v="${esc(val)}">${ico || ""}<span>${ph(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
 function card(step, title, lead, body) {
@@ -315,11 +317,11 @@ ${S.items.length ? '<button type="button" class="back" id="reset">さいしょ�
     }
     const t = r.totals;
     const top = t.count ? `<div class="big"><div class="k">計算できた項目の見積もり</div><div class="v">${yen(t.okBilled)}<small>円</small></div><div class="arrow" aria-hidden="true">↓</div><div class="k">国のガイドラインの考え方だと(目安)</div><div class="v est">${yen(t.estimate)}<small>円</small></div>
-<p class="pre">ふつうのルールで計算した目安です。契約書の個別の約束(特約)までは見ていません。住んでいた期間は ${esc(r.monthsLabel)} として計算しました。</p>
-${t.undeterminedBilled ? `<p class="und">ほかに、計算できなかった項目が ${yen(t.undeterminedBilled)}円 分あります</p>` : ""}</div>`
+<p class="pre">ふつうのルールで計算した目安です。契約書の個別の約束(特約)までは見ていません。住んでいた期間は <span class="nw">${esc(r.monthsLabel)}</span> として計算しました。</p>
+${t.undeterminedBilled ? `<p class="und">ほかに、計算できなかった項目が <span class="nw">${yen(t.undeterminedBilled)}円</span> 分あります</p>` : ""}</div>`
       : `<div class="big"><p style="margin:0;font-weight:800">この入力だと、計算できる項目がありませんでした</p><p class="pre">下のそれぞれの理由を見て、わかる所があれば入れ直してみてね。</p></div>`;
     const rows = r.items.map(i => `<div class="res"><div class="t"><span>${ph(SHORT[i.type])}${i.status === "ok" ? '<span class="tag ok">計算できた</span>' : '<span class="tag un">計算していない</span>'}</span><b>${yen(i.amount)}円 → ${i.status === "ok" ? yen(i.estimate) + "円" : "—"}</b></div>
-<p>${esc(i.status === "ok" ? i.basis : i.note)}</p><details><summary>国のルールでは</summary>${esc(i.ref)}</details></div>`).join("");
+<p>${nwn(i.status === "ok" ? i.basis : i.note)}</p><details><summary>国のルールでは</summary>${esc(i.ref)}</details></div>`).join("");
     el.innerHTML = `<section class="card"><p class="step">結果</p><h1><span class="p">計算して</span><span class="p">みたよ</span></h1>${top}${rows}
 <h2>管理会社に聞いてみる文(下書き)</h2><p class="lead" style="margin:0 0 8px">「いくらにして」ではなく、内わけと理由をたずねる文です。直してから使ってね。</p>
 <textarea id="msg" readonly>${esc(C.inquiryText(r))}</textarea>
