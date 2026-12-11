@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>退去費用チェック|国のガイドラインで計算し直す</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="退去費用チェック|国のガイドラインで計算し直す">
+<meta property="og:description" content="質問に答えるだけ。退去費用の見積もりが、国のガイドラインの考え方だといくらになるか目安がわかります。無料・登録なし。">
+<meta property="og:url" content="https://familysofficejp-ctrl.github.io/taikyo-checker/">
+<meta property="og:image" content="https://familysofficejp-ctrl.github.io/taikyo-checker/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 15 16 5l12 10v13H4z%22 fill=%22%23ffd84d%22 stroke=%22%231d4fc4%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2213%22 y=%2218%22 width=%226%22 height=%2210%22 fill=%22%232f6fed%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="賃貸の退去費用の見積もりを、質問に1つずつ答えるだけで国土交通省のガイドラインの考え方で計算し直す道具。大きなボタンと絵で項目を選び、最後に参考の金額と管理会社への確認文の下書きが出る。明るい色のスマホ向けの質問形式。">
+<meta name="description" content="退去費用の見積もりを、質問に答えるだけで国のガイドラインの考え方で計算し直します。入力はスマホの中だけで計算し、どこにも送りません。">
+<meta name="robots" content="noindex">
+<style>
+/* 声: やさしい先生。1問ずつ、短い言葉で
+   形: 質問カードを1枚ずつめくる(確定申告の質問形式・LINE診断の型)
+   絵: 項目は大きな絵のボタン。結果は「見積もり → 参考の金額」の大きな数字
+   色: 空色の地・白いカード・青いボタン・黄色の目印
+   並び: 1列。上に進み具合の帯、下に「もどる」 */
+:root{--bg:#eaf4ff;--card:#fff;--ink:#1f2937;--sub:#5b6575;--pri:#2f6fed;--pri2:#1d4fc4;--soft:#f3f7ff;--line:#d6e2f5;--yel:#ffd84d;--warn:#b45309;--r:18px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--pri2);white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+.bar{flex:1;height:10px;background:#fff;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:99px;transition:width .35s}
+.card{background:var(--card);border-radius:var(--r);padding:22px 18px 20px;box-shadow:0 6px 0 #d3e4fb}
+.step{font-size:14px;font-weight:700;color:var(--pri);margin:0 0 4px}
+.ex{background:#fff8d6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:15px;line-height:1.6}
+.p{display:inline-block}
+h1{font-size:clamp(22px,6.4vw,28px);line-height:1.35;margin:0 0 6px;text-wrap:balance;word-break:auto-phrase}
+.lead{margin:0 0 16px;color:var(--sub);font-size:15px}
+.opts{display:grid;gap:10px}
+.opts.tiles{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-size:17px;font-weight:700;text-align:left;cursor:pointer}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--sub);line-height:1.4;margin-top:2px}
+.opt:hover{border-color:#9dbcf5}
+.opt:focus-visible,.go:focus-visible,.back:focus-visible,input:focus,select:focus{outline:3px solid var(--yel);outline-offset:2px}
+.opt:active{transform:translateY(1px)}
+.tiles .opt{flex-direction:column;justify-content:center;text-align:center;min-height:118px;gap:6px;font-size:15px;padding:12px 8px;word-break:auto-phrase}
+.ico{width:46px;height:46px;flex:none}
+.go{display:block;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:14px;background:var(--pri);color:#fff;font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--pri2)}
+.go:disabled{background:#b9c7e2;box-shadow:none}
+.back{margin-top:14px;align-self:flex-start;background:none;border:0;color:var(--sub);font:inherit;font-size:15px;min-height:44px;padding:0 4px;text-decoration:underline;cursor:pointer}
+.ym{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+select,input[type=text]{width:100%;min-height:58px;font:inherit;font-size:20px;font-weight:700;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.yen{display:flex;align-items:center;gap:8px}
+.yen span{font-size:22px;font-weight:800;white-space:nowrap}
+.err{color:#c81e1e;font-weight:700;margin:10px 0 0;min-height:1.2em;font-size:15px}
+.hello{display:grid;place-items:center;margin:4px 0 12px}
+.hello svg{width:min(70%,240px);height:auto}
+.note{font-size:14px;color:var(--sub);margin:14px 0 0}
+.list{display:grid;gap:8px;margin:0 0 6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:6px 12px;font-weight:700}
+.row button{background:none;border:0;color:var(--sub);text-decoration:underline;font:inherit;font-size:14px;min-height:44px;cursor:pointer;flex:none}
+.big{background:var(--soft);border-radius:16px;padding:16px;text-align:center}
+.big .k{font-size:14px;color:var(--sub);font-weight:700}
+.big .v{font-size:clamp(30px,10vw,42px);font-weight:800;line-height:1.15;white-space:nowrap}
+.big .v small{font-size:18px;margin-left:2px}
+.big .v.est{color:var(--pri2)}
+.big .arrow{font-size:26px;color:var(--pri);line-height:1.2}
+.pre{font-size:14px;color:var(--sub);margin:10px 0 0;text-align:left}
+.und{font-size:14px;color:var(--warn);font-weight:700;margin:8px 0 0}
+.res{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.res .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-weight:800}
+.res .t b{white-space:nowrap}
+.tag{display:inline-block;font-size:14px;font-weight:800;border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.tag.ok{background:#dcfce7;color:#166534}.tag.un{background:#fef3c7;color:var(--warn)}
+.res p{margin:6px 0 0;font-size:15px}
+details{margin-top:6px;font-size:14px;color:var(--sub)}
+summary{cursor:pointer;min-height:32px}
+textarea{width:100%;min-height:230px;font-family:inherit;font-size:14px;line-height:1.6;padding:10px;border:2px solid var(--line);border-radius:12px;color:var(--ink)}
+h2{font-size:19px;margin:22px 0 6px}
+.foot{font-size:14px;color:var(--sub);margin-top:22px;text-align:center}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:340px){.tiles .opt{font-size:13.5px;padding:12px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#ffd84d"/><path d="M4 15 16 5l12 10" fill="none" stroke="#1d4fc4" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="18" width="6" height="10" rx="1" fill="#2f6fed"/></svg>退去費用チェック</div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</div>
+<main id="screen" aria-live="polite"></main>
+<button type="button" class="back" id="back" hidden>← もどる</button>
+<p class="foot">入れた内容はこのスマホの中だけで計算します。どこにも送りません。<br>根拠: 国土交通省「原状回復をめぐるトラブルとガイドライン(再改訂版)」・民法621条<br>運営: 退去費用チェック(Instagram <a href="https://www.instagram.com/taikyo_mae_check/" rel="noopener">@taikyo_mae_check</a>)</p>
+</div>
+<script src="src/calc.js"></script>
+<script>
+{
+const C = window.TaikyoCalc;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen = n => n.toLocaleString("ja-JP");
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const thisY = new Date().getFullYear();
+
+// 絵(どれも単純な形だけ)
+const I = {
+  cross: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="5" fill="#dbeafe"/><path d="M6 18h36M6 30h36M18 6v12M30 18v12M18 30v12" stroke="#93b4ee" stroke-width="2"/><path d="M28 34l8-8" stroke="#2f6fed" stroke-width="3" stroke-linecap="round"/></svg>',
+  cfloor: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 20l20 10-20 10z" fill="#fde68a"/><path d="M14 25l20 10M24 20l10 5" stroke="#e0b93a" stroke-width="2"/></svg>',
+  carpet: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="24" rx="4" fill="#fecaca"/><rect x="13" y="17" width="22" height="14" rx="2" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="3 3"/></svg>',
+  floorPart: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 20l20 10-20 10z" fill="#e7c9a4"/><path d="M11 33l20-10M17 36l20-10" stroke="#b98a5a" stroke-width="2"/><circle cx="26" cy="31" r="4" fill="#2f6fed" opacity=".85"/></svg>',
+  floorFull: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 20l20 10-20 10z" fill="#e7c9a4"/><path d="M11 33l20-10M17 36l20-10M24 39l17-8.5M8 31.5l17-8.5" stroke="#b98a5a" stroke-width="2"/></svg>',
+  equip: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="14" rx="4" fill="#e0f2fe" stroke="#7cb7e8" stroke-width="2"/><path d="M12 21h24" stroke="#7cb7e8" stroke-width="2"/><path d="M16 31c0 4-3 4-3 8M24 31c0 4-3 4-3 8M32 31c0 4-3 4-3 8" stroke="#2f6fed" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  cleaning: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 6 20 26" stroke="#b98a5a" stroke-width="4" stroke-linecap="round"/><path d="M12 26h18l-3 16H9z" fill="#fde68a"/><path d="M14 31l-2 9M19 31l-1 9M24 31v9" stroke="#e0b93a" stroke-width="2"/><circle cx="38" cy="14" r="3" fill="#ffd84d"/><circle cx="40" cy="26" r="2" fill="#ffd84d"/></svg>',
+  key: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="9" fill="none" stroke="#e0a50b" stroke-width="5"/><path d="M25 24h17M36 24v7M41 24v5" stroke="#e0a50b" stroke-width="5" stroke-linecap="round"/></svg>',
+  other: '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#ede9fe"/><path d="M19 19a5 5 0 1 1 7 4.6c-1.4.6-2 1.6-2 3.4" stroke="#7c3aed" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="33" r="2" fill="#7c3aed"/></svg>',
+};
+const SHORT = { cross: "壁紙", cfloor: "クッション|フロア", carpet: "カーペット", floorPart: "フローリングの|一部の補修", floorFull: "フローリングの|全部の張替え", equip: "エアコンなどの|設備", cleaning: "おそうじ|(クリーニング)", key: "カギの交換", other: "そのほか" };
+const HELLO = '<svg viewBox="0 0 240 150" aria-hidden="true"><rect x="0" y="118" width="240" height="32" rx="16" fill="#d3e4fb"/><path d="M40 70 100 26l60 44v52H40z" fill="#fff" stroke="#1d4fc4" stroke-width="5" stroke-linejoin="round"/><rect x="88" y="84" width="24" height="38" rx="3" fill="#2f6fed"/><rect x="56" y="78" width="20" height="18" rx="3" fill="#ffd84d"/><rect x="124" y="78" width="20" height="18" rx="3" fill="#ffd84d"/><rect x="160" y="40" width="64" height="80" rx="8" fill="#fff" stroke="#1d4fc4" stroke-width="4"/><path d="M172 58h40M172 72h40M172 86h26" stroke="#93b4ee" stroke-width="4" stroke-linecap="round"/><circle cx="208" cy="102" r="14" fill="#2f6fed"/><path d="M201 102l5 5 9-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+// やさしい言い方(計算の中身の言葉と1対1)
+const KIND_EASY = {
+  gross: ["書いていない。|金額だけ", "ふつうはこれ"],
+  reduced: ["書いてある", "もう年数で割り引かれている金額かもしれないので、この項目は計算しません"],
+  unknown: ["わからない", ""],
+};
+const CAUSE_EASY = {
+  normal: ["ふつうに|住んでいて|古くなった", "日焼け・家具の跡・冷蔵庫の後ろの黒ずみなど"],
+  tenant: ["自分のせいで|汚した・|傷つけた", "タバコ・ペット・落書き・物をぶつけた・結露をほうっておいた など"],
+  cleaned: ["ふつうの|そうじは|した", "タバコやペットのにおい・汚れはない"],
+  smoke: ["タバコや|ペットの|におい・汚れが|残っている", ""],
+  notCleaned: ["そうじを|していない所が|ある", ""],
+  lost: ["カギを|なくした", ""],
+  broken: ["使い方が|悪くて|こわした", ""],
+  unknown: ["わからない", ""],
+};
+const KEY_NORMAL = ["なくしても、|こわしてもいない", "契約書に「カギ交換代は借りた人が払う」とは書いていない"];
+const KEY_CLAUSE = ["なくしていないけど、|契約書に|「カギ交換代は|借りた人が払う」と|書いてある", ""];
+
+const blank = () => ({ moveIn: { y: "", m: "" }, moveOut: { y: "", m: "" }, cleaningClause: "", items: [], cur: null });
+let S = blank();
+let hist = [];
+let screen = "start";
+const KEY = "taikyo-v1";
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ S, hist, screen })); } catch (e) {} }
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (d && d.S && Array.isArray(d.S.items) && typeof d.screen === "string") {
+      S = Object.assign(blank(), d.S);
+      S.items = S.items.filter(it => it && typeof it === "object" && has(C.ITEMS, it.type)).slice(0, 50);
+      hist = Array.isArray(d.hist) ? d.hist.filter(h => typeof h === "string") : [];
+      screen = d.screen;
+    }
+  } catch (e) {}
+}
+
+const ORDER = ["start", "in", "out", "clause", "type", "amount", "kind", "cause", "scope", "age", "more", "result"];
+function go(next) { hist.push(screen); screen = next; draw(); }
+const ITEM_SCREENS = ["amount", "kind", "cause", "scope", "age"];
+function back() {
+  if (!hist.length) return;
+  const prev = hist.pop();
+  // 項目を入れ終えた直後に戻ったら、その項目を入力中に戻す
+  if (ITEM_SCREENS.includes(prev) && !S.cur) { if (!S.items.length) { screen = "type"; draw(); return; } S.cur = S.items.pop(); }
+  if (prev === "type" || !ITEM_SCREENS.includes(prev)) { if (S.cur && screen !== "type" && ITEM_SCREENS.includes(screen)) S.cur = null; }
+  screen = prev; draw();
+}
+$("back").addEventListener("click", back);
+
+const ph = t => '<span class="p">' + esc(t).split("|").join('</span><span class="p">') + "</span>";
+const nm = k => (SHORT[k] || "").replace(/\|/g, "");
+const opt = (val, title, sub, ico) => `<button type="button" class="opt" data-v="${esc(val)}">${ico || ""}<span>${ph(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
+function card(step, title, lead, body) {
+  return `<section class="card">${step ? `<p class="step">${esc(step)}</p>` : ""}<h1>${ph(title)}</h1>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}${body}</section>`;
+}
+function onOpts(fn) { document.querySelectorAll("#screen .opt").forEach(b => b.addEventListener("click", () => fn(b.dataset.v))); }
+const itemNo = () => S.items.length + 1;
+
+// 次にどこへ行くか(計算の決まりと同じ順)
+function afterKind() { if (S.cur.amountKind !== "gross") return finishItem(); go("cause"); }
+function afterCause() {
+  const c = S.cur, d = C.ITEMS[c.type];
+  if (d.kind === "cleaning" && S.cleaningClause !== "no") return finishItem();
+  if (!C.BURDEN_CAUSES[c.cause]) return finishItem();
+  go("scope");
+}
+function afterScope() { if (C.ITEMS[S.cur.type].kind === "dep") return go("age"); finishItem(); }
+function finishItem() { S.items.push(S.cur); S.cur = null; go("more"); }
+
+function ymSelect(key) {
+  const v = S[key];
+  const ys = '<option value="">年</option>' + Array.from({length: thisY + 2 - 1960}, (_, i) => thisY + 1 - i).map(y => `<option value="${y}"${String(v.y) === String(y) ? " selected" : ""}>${y}年</option>`).join("");
+  const ms = '<option value="">月</option>' + Array.from({length: 12}, (_, i) => `<option value="${i + 1}"${String(v.m) === String(i + 1) ? " selected" : ""}>${i + 1}月</option>`).join("");
+  return `<div class="ym"><select id="y" aria-label="年">${ys}</select><select id="m" aria-label="月">${ms}</select></div>`;
+}
+function bindYM(key, next) {
+  const upd = () => { S[key] = { y: $("y").value, m: $("m").value }; $("ok").disabled = !(S[key].y && S[key].m); $("err").textContent = ""; save(); };
+  $("y").addEventListener("change", upd); $("m").addEventListener("change", upd); upd();
+  $("ok").addEventListener("click", () => {
+    if (key === "moveOut") {
+      const a = +S.moveIn.y * 12 + +S.moveIn.m, b = +S.moveOut.y * 12 + +S.moveOut.m;
+      if (b < a) { $("err").textContent = "出る日が、住みはじめた日より前になっています"; return; }
+    }
+    go(next);
+  });
+}
+const inErr = (e, msg) => { if (e instanceof C.InputError) { $("err").textContent = msg(e); return true; } throw e; };
+
+function draw() {
+  const el = $("screen");
+  $("back").hidden = screen === "start" || !hist.length;
+  const pi = Math.max(ORDER.indexOf(screen), 0);
+  $("bar").style.width = Math.round(pi / (ORDER.length - 1) * 100) + "%";
+  const c = S.cur;
+  const d = c && has(C.ITEMS, c.type) ? C.ITEMS[c.type] : null;
+  const tag = c ? `${itemNo()}つ目の項目:${nm(c.type)}` : "";
+
+  if (screen === "start") {
+    el.innerHTML = `<section class="card"><div class="hello">${HELLO}</div><h1>退去費用を、<br>国のルールで<br>計算し直してみよう</h1><p class="lead">質問に答えていくだけ。3分くらいで、見積もりの金額が国のガイドラインの考え方だといくらになるか、目安がわかります。</p>
+<p class="lead" style="margin:0">用意するもの: 管理会社からの見積書・契約書</p>
+<button type="button" class="go" id="ok">${S.items.length ? "つづきから" : "はじめる"}</button>
+${S.items.length ? '<button type="button" class="back" id="reset">さいしょからやり直す</button>' : ""}</section>`;
+    $("ok").addEventListener("click", () => go(S.items.length ? "more" : "in"));
+    if ($("reset")) $("reset").addEventListener("click", () => { S = blank(); hist = []; screen = "start"; save(); draw(); });
+  }
+  else if (screen === "in") {
+    el.innerHTML = card("質問1", "その部屋に|住みはじめたのは、|いつ?", "契約書にある入居日の、年と月をえらんでね。", ymSelect("moveIn") + '<p class="err" id="err"></p><button type="button" class="go" id="ok">つぎへ</button>');
+    bindYM("moveIn", "out");
+  }
+  else if (screen === "out") {
+    el.innerHTML = card("質問2", "部屋を出るのは、|いつ?", "もう出たときは、出た年と月をえらんでね。", ymSelect("moveOut") + '<p class="err" id="err"></p><button type="button" class="go" id="ok">つぎへ</button>');
+    bindYM("moveOut", "clause");
+  }
+  else if (screen === "clause") {
+    el.innerHTML = card("質問3", "契約書に|「出るときの|おそうじ代は、|借りた人が払う」|という約束は|書いてある?", "契約書の「特約」というところを見てね。", `<div class="opts">${opt("no", "書いていない")}${opt("yes", "書いてある")}${opt("unknown", "わからない")}</div>`);
+    onOpts(v => { S.cleaningClause = v; go(S.items.length ? "more" : "type"); });
+  }
+  else if (screen === "type") {
+    el.innerHTML = card(`${itemNo()}つ目の項目`, "見積書にある|項目を|えらんでね", "1つずつ入れていきます。", `<div class="opts tiles">${Object.keys(C.ITEMS).map(k => opt(k, SHORT[k], "", I[k])).join("")}</div>`);
+    onOpts(v => { S.cur = { type: v }; go("amount"); });
+  }
+  else if (screen === "amount") {
+    el.innerHTML = card(tag, "見積書に|書いてある|金額は?", "税込みの金額を、数字だけで入れてね。", `<div class="yen"><input type="text" id="amt" inputmode="numeric" autocomplete="off" placeholder="60000" value="${esc(c.amount || "")}"><span>円</span></div><p class="err" id="err"></p><button type="button" class="go" id="ok">つぎへ</button>`);
+    const next = () => {
+      try { C.calculate({ moveIn: "2000-1", moveOut: "2000-1", items: [{ type: "other", amount: $("amt").value }] }); }
+      catch (e) { if (inErr(e, () => "金額を数字だけで入れてね(例 60000)")) return; }
+      c.amount = $("amt").value.trim(); save();
+      if (d.kind === "other") return finishItem();
+      go("kind");
+    };
+    $("ok").addEventListener("click", next);
+    $("amt").addEventListener("keydown", e => { if (e.key === "Enter") next(); });
+  }
+  else if (screen === "kind") {
+    el.innerHTML = card(tag, "見積書の|この項目の行に、|「%」や|「負担割合」と|書いてある?", "「経過年数」「借主負担」という言葉も同じです。さがしてみてね。", `<div class="ex">たとえば…<br>クロス張替え 60,000円 <b>負担割合 50%</b></div><div class="opts">${["gross", "reduced", "unknown"].map(k => opt(k, KIND_EASY[k][0], KIND_EASY[k][1])).join("")}</div>`);
+    onOpts(v => { c.amountKind = v; delete c.cause; delete c.scopeAll; delete c.scopeAmount; delete c.ageMode; delete c.ageYears; delete c.ageMonths; afterKind(); });
+  }
+  else if (screen === "cause") {
+    const q = d.kind === "cleaning" ? "出るとき、|部屋のそうじは?" : d.kind === "key" ? "カギは|どうした?" : "どうして|汚れた・|傷んだ?";
+    el.innerHTML = card(tag, q, "", `<div class="opts">${Object.keys(d.causes).map(k => { const e = (d.kind === "key" && k === "normal") ? KEY_NORMAL : k === "clause" ? KEY_CLAUSE : CAUSE_EASY[k]; return opt(k, e[0], e[1]); }).join("")}</div>`);
+    onOpts(v => { c.cause = v; delete c.scopeAll; delete c.scopeAmount; delete c.ageMode; delete c.ageYears; delete c.ageMonths; afterCause(); });
+  }
+  else if (screen === "scope") {
+    const q = d.kind === "cleaning" ? "そうじが|足りなかったのは、|部屋の|どれくらい?" : d.kind === "key" ? "見積もりの金額は、|カギの交換|だけの金額?" : "自分のせいで|傷んだのは、|見積もりの|どれくらい?";
+    const all = d.kind === "cleaning" ? "部屋ぜんぶ" : d.kind === "key" ? "カギの交換|だけの金額" : "見積もりの所|ぜんぶ";
+    const part = d.kind === "key" ? "ほかの作業も|入っている" : "一部だけ";
+    el.innerHTML = card(tag, q, "借りた人が払うのは、自分のせいの所の分だけ、というのが国のルールです。", `<div class="opts">${opt("all", all)}${opt("part", part, "その分の金額を入れます")}</div>
+<div id="partBox" hidden><p class="lead" style="margin:14px 0 6px">${esc(d.scopeLabel)}</p><div class="yen"><input type="text" id="sc" inputmode="numeric" autocomplete="off" placeholder="30000" value="${esc(c.scopeAmount || "")}"><span>円</span></div><p class="err" id="err"></p><button type="button" class="go" id="ok">つぎへ</button></div>`);
+    onOpts(v => {
+      if (v === "all") { c.scopeAll = true; delete c.scopeAmount; return afterScope(); }
+      c.scopeAll = false; $("partBox").hidden = false;
+    });
+    $("ok").addEventListener("click", () => {
+      try {
+        const r = C.calculate({ moveIn: "2000-1", moveOut: "2000-1", cleaningClause: "no", items: [{ type: "key", amountKind: "gross", amount: c.amount, cause: "lost", scopeAmount: $("sc").value }] }).items[0];
+        if (r.status !== "ok") { $("err").textContent = "金額を数字だけで入れてね"; return; }
+      } catch (e) { if (inErr(e, er => /超えて/.test(er.message) ? "見積もりの金額より大きくなっています" : "金額を数字だけで入れてね")) return; }
+      c.scopeAmount = $("sc").value.trim(); afterScope();
+    });
+  }
+  else if (screen === "age") {
+    el.innerHTML = card(tag, `その${SHORT[c.type]}は、|どれくらい|使われていた?`, "古い物ほど価値が下がるので、払う分は少なくなります。", `<div class="opts">${opt("new", "住みはじめたとき|新しかった", "住んだ期間で計算します")}${opt("known", "取りつけ・|張り替えから|何年たったか|知っている")}${opt("unknown", "わからない")}</div>
+<div id="kBox" hidden><p class="lead" style="margin:14px 0 6px">取りつけ・張り替えから、出るまでの合計</p><div class="ym"><div class="yen"><input type="text" id="ay" inputmode="numeric" placeholder="0" value="${esc(c.ageYears || "")}"><span>年</span></div><div class="yen"><input type="text" id="am" inputmode="numeric" placeholder="0" value="${esc(c.ageMonths || "")}"><span>か月</span></div></div><p class="err" id="err"></p><button type="button" class="go" id="ok">つぎへ</button></div>`);
+    onOpts(v => {
+      if (v !== "known") { c.ageMode = v; delete c.ageYears; delete c.ageMonths; return finishItem(); }
+      $("kBox").hidden = false;
+    });
+    $("ok").addEventListener("click", () => {
+      const t = { ...c, amountKind: "gross", ageMode: "known", ageYears: $("ay").value.trim(), ageMonths: $("am").value.trim() };
+      try { C.calculate({ moveIn: "2000-1", moveOut: "2000-1", items: [t] }); }
+      catch (e) { if (inErr(e, () => "年は数字、か月は0〜11の数字で入れてね")) return; }
+      Object.assign(c, { ageMode: "known", ageYears: t.ageYears, ageMonths: t.ageMonths }); finishItem();
+    });
+  }
+  else if (screen === "more") {
+    const rows = S.items.map((it, i) => `<div class="row"><span>${i + 1}. ${esc(nm(it.type))} ${esc(String(it.amount))}円</span><button type="button" data-del="${i}">消す</button></div>`).join("");
+    el.innerHTML = card("", "ほかにも|項目はある?", "見積書の項目を、ぜんぶ入れると正確になります。", `<div class="list">${rows || '<p class="lead">まだ項目がありません</p>'}</div>
+<div class="opts" style="margin-top:12px">${S.items.length < 50 ? opt("add", "＋ ほかの項目も|入れる") : ""}</div>
+<button type="button" class="go" id="ok"${S.items.length ? "" : " disabled"}>結果を見る</button>`);
+    document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => { S.items.splice(+b.dataset.del, 1); save(); draw(); }));
+    onOpts(() => go("type"));
+    $("ok").addEventListener("click", () => go("result"));
+  }
+  else if (screen === "result") {
+    let r;
+    try {
+      r = C.calculate({ moveIn: S.moveIn.y + "-" + S.moveIn.m, moveOut: S.moveOut.y + "-" + S.moveOut.m, cleaningClause: S.cleaningClause, items: S.items });
+    } catch (e) {
+      if (!(e instanceof C.InputError)) throw e;
+      el.innerHTML = card("", "もう少しだけ|教えてね", e.message, '<button type="button" class="go" id="ok">さいしょから入れ直す</button>');
+      $("ok").addEventListener("click", () => { S = blank(); hist = []; screen = "in"; save(); draw(); });
+      save(); return;
+    }
+    const t = r.totals;
+    const top = t.count ? `<div class="big"><div class="k">計算できた項目の見積もり</div><div class="v">${yen(t.okBilled)}<small>円</small></div><div class="arrow" aria-hidden="true">↓</div><div class="k">国のガイドラインの考え方だと(目安)</div><div class="v est">${yen(t.estimate)}<small>円</small></div>
+<p class="pre">ふつうのルールで計算した目安です。契約書の個別の約束(特約)までは見ていません。住んでいた期間は ${esc(r.monthsLabel)} として計算しました。</p>
+${t.undeterminedBilled ? `<p class="und">ほかに、計算できなかった項目が ${yen(t.undeterminedBilled)}円 分あります</p>` : ""}</div>`
+      : `<div class="big"><p style="margin:0;font-weight:800">この入力だと、計算できる項目がありませんでした</p><p class="pre">下のそれぞれの理由を見て、わかる所があれば入れ直してみてね。</p></div>`;
+    const rows = r.items.map(i => `<div class="res"><div class="t"><span>${ph(SHORT[i.type])}${i.status === "ok" ? '<span class="tag ok">計算できた</span>' : '<span class="tag un">計算していない</span>'}</span><b>${yen(i.amount)}円 → ${i.status === "ok" ? yen(i.estimate) + "円" : "—"}</b></div>
+<p>${esc(i.status === "ok" ? i.basis : i.note)}</p><details><summary>国のルールでは</summary>${esc(i.ref)}</details></div>`).join("");
+    el.innerHTML = `<section class="card"><p class="step">結果</p><h1><span class="p">計算して</span><span class="p">みたよ</span></h1>${top}${rows}
+<h2>管理会社に聞いてみる文(下書き)</h2><p class="lead" style="margin:0 0 8px">「いくらにして」ではなく、内わけと理由をたずねる文です。直してから使ってね。</p>
+<textarea id="msg" readonly>${esc(C.inquiryText(r))}</textarea>
+<button type="button" class="go" id="copy">文をコピーする</button>
+<p class="note">これは参考の計算で、実際に払う金額を決めるものではありません。最後は契約の内容と部屋の状態で決まります。こまったときは、消費者ホットライン「188」(いやや)に相談できます。</p>
+<button type="button" class="back" id="again">さいしょからやり直す</button></section>`;
+    $("copy").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText($("msg").value); $("copy").textContent = "コピーしました"; }
+      catch (e) { $("msg").select(); $("copy").textContent = "えらびました。長おしでコピーしてね"; }
+    });
+    $("again").addEventListener("click", () => { S = blank(); hist = []; screen = "start"; save(); draw(); });
+  }
+  save();
+  window.scrollTo(0, 0);
+}
+load();
+if (!ORDER.includes(screen) || (["amount", "kind", "cause", "scope", "age"].includes(screen) && !(S.cur && has(C.ITEMS, S.cur.type)))) { screen = "start"; hist = []; }
+draw();
+}
+</script>
+</body>
+</html>
