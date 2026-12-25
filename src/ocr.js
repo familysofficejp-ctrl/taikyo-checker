@@ -237,7 +237,7 @@
   // 大きすぎる写真は縮め、小さい画像は広げてから読む
   function fit(src) {
     var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height, L = Math.max(w, h), k = L > 3200 ? 3200 / L : L < 1600 ? Math.min(3, 1600 / L) : 1;
-    var c = canvas(Math.round(w * k), Math.round(h * k)), g = ctx(c); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height); return c;
+    var c = canvas(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k))), g = ctx(c); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(src, 0, 0, c.width, c.height); return c;
   }
   function read(src, on, opt) {
     opt = opt || {}; var side = opt.side || 1600, min = opt.min || 32, img = fit(src), stop = opt.stop || function () { return false; };

@@ -2,6 +2,9 @@
 (function () {
   "use strict";
   const C = TaikyoCalc, F = TaikyoFlow, app = document.getElementById("app");
+  // よそのページの枠の中では動かさない(見えない枠に重ねて、ボタンを押させる手口を防ぐ)
+  if (window.top !== window.self) { app.innerHTML = '<p style="padding:24px"><a href="./" target="_blank" rel="noopener">タイキョンを開く</a></p>'; return; }
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const KEY = "taikyo-v2", YEAR = new Date().getFullYear();
   const TOP_YEAR = { moveIn: YEAR, moveOut: YEAR + 1 }, MIN_YEAR = 1970;
 
@@ -17,11 +20,24 @@
   const ui = id => ico("ui-" + id, "ui");
   const btn = (a, html, cls, v) => '<button type="button" class="' + cls + '" data-a="' + a + '"' + (v === undefined ? "" : ' data-v="' + esc(v) + '"') + ">" + html + "</button>";
   const one = t => "<span>" + ph(t) + "</span>"; // ボタンの中の文は1つに包む(文節のあいだにすき間が空かないように)
+  const ko = n => n + (n < 10 ? "つ" : "個");
   const span = (y, m) => (y ? y + "年" : "") + (m || !y ? m + "か月" : "");
 
   // ---------- 保存(このスマホの中だけ) ----------
+  const FIELD = { cause: "cause", kind: "amountKind", work: "work", spread: "spread", scope: "scopeMode", age: "ageMode" }, MAX = 50, FULL = "項目は" + MAX + "個までです"; // MAX は計算が受け取る項目の数
   const fresh = () => ({ moveIn: { y: YEAR - 4, m: null }, moveOut: { y: YEAR, m: null }, cleaningClause: "", contract: "", structure: "", tax: "in", items: [], photo: false, todo: {} });
-  const okYm = v => v && Number.isInteger(v.y) && v.y >= MIN_YEAR && v.y <= YEAR + 1 && (v.m === null || (Number.isInteger(v.m) && v.m >= 1 && v.m <= 12));
+  const okYm = (v, k) => v && Number.isInteger(v.y) && v.y >= MIN_YEAR && v.y <= TOP_YEAR[k] && (v.m === null || (Number.isInteger(v.m) && v.m >= 1 && v.m <= 12));
+  // 保存した項目は、決まった答えと正しい数だけを受け取る。ほかは捨てる(壊れた値・書き換えられた値で画面が止まらないように)
+  function cleanItem(d) {
+    if (!d || typeof d !== "object" || typeof d.type !== "string" || !own(C.ITEMS, d.type)) return null;
+    const i = { type: d.type };
+    const num = (k, lo, hi, f) => { if (!/^(string|number)$/.test(typeof d[k]) || String(d[k]).length > 12) return; try { const n = f ? f(d[k], "数") / 100 : C.intIn(d[k], lo, hi, "数"); if (n !== null && (n || !f)) i[k] = String(n); } catch (e) { /* 捨てる */ } };
+    num("amount", 1, 1e7); num("scopeAmount", 1, 1e7); num("scopeTotal", 0, 0, C.countIn); num("scopeMine", 0, 0, C.countIn); num("ageYears", 0, 100); num("ageMonths", 0, 11);
+    for (const q in FIELD) if (typeof d[FIELD[q]] === "string" && (q !== "cause" || Object.keys(C.ITEMS[i.type].causes || {}).length) && F.question(q, i).opts.some(o => o[0] === d[FIELD[q]])) i[FIELD[q]] = d[FIELD[q]];
+    if ((F.UNITS[i.type] || []).includes(d.scopeUnit)) i.scopeUnit = d.scopeUnit;
+    return i;
+  }
+  const FIXED = { cleaningClause: ["no", "yes", "unknown"], contract: ["no", "yes", "unknown"], structure: Object.keys(C.STRUCTURES), tax: ["in", "ex"] };
   function load() {
     const s = fresh();
     try {
@@ -30,16 +46,16 @@
         const old = JSON.parse(localStorage.getItem("taikyo-v1") || "null"); // 前の版からは、住んだ期間だけ引き継ぐ
         if (old && old.S) for (const k of ["moveIn", "moveOut"]) {
           const v = old.S[k] && { y: +old.S[k].y, m: +old.S[k].m || null };
-          if (okYm(v)) s[k] = v;
+          if (okYm(v, k)) s[k] = v;
         }
-        localStorage.removeItem("taikyo-v1");
+        if (old) { localStorage.setItem(KEY, JSON.stringify(s)); localStorage.removeItem("taikyo-v1"); } // 新しい方へ書けた後で消す(書けなかった時に、両方なくならないように)
         return s;
       }
-      for (const k of ["moveIn", "moveOut"]) if (okYm(d[k])) s[k] = { y: d[k].y, m: d[k].m };
-      for (const k of ["cleaningClause", "contract", "structure", "tax"]) if (typeof d[k] === "string") s[k] = d[k];
-      if (Array.isArray(d.items)) s.items = d.items.filter(i => i && Object.prototype.hasOwnProperty.call(C.ITEMS, i.type)).slice(0, 50);
+      for (const k of ["moveIn", "moveOut"]) if (okYm(d[k], k)) s[k] = { y: d[k].y, m: d[k].m };
+      for (const k in FIXED) if (FIXED[k].includes(d[k])) s[k] = d[k];
+      if (Array.isArray(d.items)) s.items = d.items.slice(0, MAX).map(d => { try { return cleanItem(d); } catch (e) { return null; } }).filter(Boolean);
       s.photo = d.photo === true;
-      if (d.todo && typeof d.todo === "object") s.todo = d.todo;
+      if (d.todo && typeof d.todo === "object") F.CHECKLIST.forEach((g, a) => g[1].forEach((x, b) => { if (d.todo[a + "-" + b] === true) s.todo[a + "-" + b] = true; }));
     } catch (e) { /* 保存が使えない・こわれているときは、はじめから */ }
     return s;
   }
@@ -66,7 +82,7 @@
   }
 
   // ---------- 画面の行き来(スマホの「戻る」でも戻れる) ----------
-  const depth = () => (history.state && history.state.n) || 0;
+  const depth = () => history.state && Number.isInteger(history.state.n) ? history.state.n : 0;
   function go(s, i, replace) {
     history[replace ? "replaceState" : "pushState"]({ s, i: i || 0, n: replace ? depth() : depth() + 1 }, "");
     V = {}; draw(true);
@@ -76,7 +92,7 @@
   const parent = s => s === "q" && S.items.length && blank() < 0 ? "result" : s === "result" && S.photo ? "home" : PARENT[s] || "home";
   function here() {
     const st = history.state || { s: "home", i: 0 };
-    let s = VIEW[st.s] ? st.s : "home", i = st.i || 0;
+    let s = typeof st.s === "string" && own(VIEW, st.s) ? st.s : "home", i = Number.isInteger(st.i) && st.i > 0 ? st.i : 0;
     s = SH.guard(s);
     if (/^(pick|q|result|share)$/.test(s) && !whenOk()) s = "when";
     if (/^(q|result|share)$/.test(s) && !S.items.length) s = "pick";
@@ -172,7 +188,7 @@
       const cnt = t => S.items.filter(i => i.type === t).length, n = S.items.length;
       return bar("見積書の項目", '<span class="bar__n nw">2 / 3</span>') + prog(30) + '<div class="body"><h1 class="h2" tabindex="-1">' + ph("見積書にある項目を、|ぜんぶ選ぶ") + '</h1><p class="lead">' + ph("名前が近いものを|選べば大丈夫です。") + "</p>" +
         F.GROUPS.map(g => '<h2 class="sec">' + esc(g[0]) + '</h2><div class="tiles">' + g[1].map(t => '<button type="button" class="tile" data-a="tile" data-v="' + t + '" aria-pressed="' + !!cnt(t) + '"><span class="tile__ck">' + ui("check") + "</span>" + ico(t) + "<span>" + ph(F.SHORT[t]) + (cnt(t) > 1 ? ' <span class="nw">×' + cnt(t) + "</span>" : "") + "</span></button>").join("") + "</div>").join("") + "</div>" +
-        (n ? dock('<span><b class="num nw">' + n + "つ</b>選んだ</span>", btn("toQ", blank() < 0 ? "結果を見る" : "次へ", "btn btn--pri")) : dock("", wait("1つ以上|選んでください")));
+        (n ? dock(V.err ? '<span role="alert">' + ph("項目は|" + MAX + "個までです") + "</span>" : '<span><b class="num nw">' + ko(n) + "</b>選んだ</span>", btn("toQ", blank() < 0 ? "結果を見る" : "次へ", "btn btn--pri")) : dock("", wait("1つ以上|選んでください")));
     },
 
     q(idx) {
@@ -183,7 +199,7 @@
       const rows = asked.filter(q => q !== now).map(q => '<div class="q q--done"><span class="q__ck">' + ui("check") + '</span><span class="q__k">' + label(q, item) + '</span><span class="q__v">' + answer(q, item) + '</span><button type="button" class="q__edit" data-a="fix" data-v="' + q + '" aria-label="' + label(q, item) + 'を直す">直す</button></div>').join("");
       const bad = now ? "" : problem(item), nx = blank();
       const end = now ? "" : (bad ? err(bad) : itemCard(calcOf([item]).items[0], -1, V.open)) +
-        '<div class="center">' + btn("again", ui("plus") + "<span>" + ph(flat(F.SHORT[item.type]) + "を|もう1つ足す") + "</span>", "link") + btn("drop", ph(V.sure ? "もう一度押すと|消えます" : "この項目を消す"), "link link--quiet") + "</div>";
+        err(V.full) + '<div class="center">' + btn("again", ui("plus") + "<span>" + ph(flat(F.SHORT[item.type]) + "を|もう1つ足す") + "</span>", "link") + btn("drop", ph(V.sure ? "もう一度押すと|消えます" : "この項目を消す"), "link link--quiet") + "</div>";
       const d = now ? (isInput(now, item) ? "" : dock("", wait("1つ選ぶと|進みます")))
         : bad ? dock("", wait("上の答えを|直してください"))
         : dock("", nx < 0 ? btn("toResult", "結果を見る", "btn btn--pri") : btn("nextQ", '<span><span class="btn__s">次へ</span> ' + esc(nameOf(nx)) + "</span>", "btn btn--pri", nx));
@@ -197,18 +213,18 @@
       const Q = F.quick(S), r = Q.result, isCheck = x => x.mode === "check" || !!x.open;
       const list = want => Q.rows.map((x, i) => isCheck(x) === want ? resultRow(x, i) : "").join("");
       const sure = Q.rows.length - Q.checks, wide = Q.rows.filter(isCheck).reduce((n, x) => n + x.calc.amount, 0), cons = [...new Set(F.byContract(S.items).map(i => flat(F.SHORT[i.type])))], asks = cons.length;
-      const exp = Q.checks ? "「確認が必要」の" + Q.checks + "つを|払うかどうかで、|この幅になります。" : Q.low !== Q.high ? "「多くても」の項目が|あるので、|幅になります。" : Q.assumed ? "傷つけた物が|あれば、|下で選ぶと|金額が変わります。" : "答えた内容で|計算しました。";
+      const exp = Q.checks ? "「確認が必要」の" + ko(Q.checks) + "を|払うかどうかで、|この幅になります。" : Q.low !== Q.high ? "「多くても」の項目が|あるので、|幅になります。" : Q.assumed ? "傷つけた物が|あれば、|下で選ぶと|金額が変わります。" : "答えた内容で|計算しました。";
       const contract = asks ? '<section class="k-ask"><h2>' + ph("契約書に、|" + cons.map((t, k) => t + (k < cons.length - 1 ? "・" : "")).join("|") + "を|「借りた人が払う」と|書いてありますか?") + '</h2><div class="k-seg k-seg3">' +
         [["no", asks > 1 ? "どれもない" : "ない"], ["yes", "ある"], ["unknown", "わからない"]].map(o => '<button type="button"' + (S.contract === o[0] ? ' class="on"' : "") + ' data-a="contract" data-v="' + o[0] + '" aria-pressed="' + (S.contract === o[0]) + '">' + o[1] + "</button>").join("") + "</div>" +
         (S.contract === "yes" ? '<p class="k-lead">' + ph("金額や範囲が|はっきり書いてあるかで|変わります。|下の「くわしく答える」で|入れてください。") + "</p>" : S.contract === "unknown" ? '<p class="k-lead">' + ph("契約書の|「特約」の所を|見てください。") + "</p>" : "") + "</section>" : "";
       return '<div class="k-app">' + kbar("結果", '<button type="button" class="k-per" data-a="period" aria-label="住んだ期間を変える"><span>住んだ期間 ' + r.monthsLabel + "</span></button>") +
-        '<h1 class="k-cond" tabindex="-1"><span>' + ph(Q.assumed ? "ふつうに|住んでいた場合の|目安" : "払う金額の|目安") + "</span><em>参考試算額</em></h1>" + range(Q.low, Q.high) + (Q.fine ? '<p class="k-exp k-pre"><b>' + ph("まだ答えていない" + Q.fine + "つは、|「ふつうに住んだ」と|仮に置いて計算") + "</b></p>" : "") + '<p class="k-exp">' + ph(exp) + "</p>" +
+        '<h1 class="k-cond" tabindex="-1"><span>' + ph(Q.assumed ? "ふつうに|住んでいた場合の|目安" : "払う金額の|目安") + "</span><em>参考試算額</em></h1>" + range(Q.low, Q.high) + (Q.fine ? '<p class="k-exp k-pre"><b>' + ph("まだ答えていない" + ko(Q.fine) + "は、|「ふつうに住んだ」と|仮に置いて計算") + "</b></p>" : "") + '<p class="k-exp">' + ph(exp) + "</p>" +
         '<p class="k-cmp"><span>見積書の合計 <span class="nw">(' + Q.rows.length + "項目・" + (S.tax === "ex" ? "税込みに直した額" : "税込み") + ")</span></span><b>" + yen(Q.billed) + "円</b></p>" +
-        (Q.checks ? '<div class="k-plus">' + kg("worry") + "<div><b>確認が必要 " + Q.checks + "つ</b><span>" + ph("契約書や内訳で|変わります。") + '</span></div><span class="k-amt">' + yen(wide) + "円</span></div>"
+        (Q.checks ? '<div class="k-plus">' + kg("worry") + "<div><b>確認が必要 " + ko(Q.checks) + "</b><span>" + ph("契約書や内訳で|変わります。") + '</span></div><span class="k-amt">' + yen(wide) + "円</span></div>"
           : Q.fine ? '<div class="k-plus">' + kg("normal") + "<div><b>" + ph("まだ、|仮の目安です") + "</b><span>" + ph("自分で傷つけた物が|ないか、|下で確かめてください。") + "</span></div></div>"
           : '<div class="k-plus">' + kg("happy") + "<div><b>" + ph("全部の項目の|目安が出ました") + "</b><span>" + ph("下の文で、|管理会社に|理由を聞けます。") + "</span></div></div>") +
-        '<main class="k-sheet">' + contract + (sure ? "<h2><span>目安が出た物 " + sure + "つ</span><small>押すと金額が変わります</small></h2>" + '<p class="k-lead">' + ph("ふつうに使って|古くなった分は|「古くなった」。|自分でつけた|傷や汚れは|「傷つけた」を|選びます。") + "</p>" + list(false) + (Q.fine ? '<div class="k-stack">' + btn("allNorm", "ほかに傷・汚れ・無くした物はない", "k-btn line") + "</div>" : "") : "") +
-        (Q.checks ? '<h2 class="' + (sure ? "k-sec" : "") + '">確認が必要 ' + Q.checks + 'つ</h2><p class="k-lead">' + ph("契約書や内訳を|見ないと|決まりません。|上の目安には、|幅として入れています。") + "</p>" + list(true) : "") +
+        '<main class="k-sheet">' + contract + (sure ? "<h2><span>目安が出た物 " + ko(sure) + "</span><small>押すと金額が変わります</small></h2>" + '<p class="k-lead">' + ph("ふつうに使って|古くなった分は|「古くなった」。|自分でつけた|傷や汚れは|「傷つけた」を|選びます。") + "</p>" + list(false) + (Q.fine ? '<div class="k-stack">' + btn("allNorm", "ほかに傷・汚れ・無くした物はない", "k-btn line") + "</div>" : "") : "") +
+        (Q.checks ? '<h2 class="' + (sure ? "k-sec" : "") + '">確認が必要 ' + ko(Q.checks) + '</h2><p class="k-lead">' + ph("契約書や内訳を|見ないと|決まりません。|上の目安には、|幅として入れています。") + "</p>" + list(true) : "") +
         '<div class="k-ctr">' + btn("pick", "項目を足す・へらす", "k-txt") + "</div>" +
         '<h2 class="k-sec">次にすること</h2><p class="k-lead">' + ph("下のボタンで|文をコピーして、|管理会社への|メールやLINEに|そのまま貼れます。") + "</p>" +
         (V.full ? '<textarea class="letter" readonly rows="12" aria-label="問い合わせ文">' + esc(C.inquiryText(r)) + "</textarea>" : "") + '<button type="button" class="more" data-a="full" aria-expanded="' + !!V.full + '"><span>' + (V.full ? "とじる" : "全文を見る") + "</span>" + ui("down") + "</button>" +
@@ -254,7 +270,6 @@
   // ---------- 質問 ----------
   const building = i => C.ITEMS[i.type].kind === "building";
   const label = (q, i) => ({ amount: "金額", cause: i.type === "cleaning" ? "そうじ" : i.type === "key" ? "カギ" : "原因", clause: "特約", kind: "割引", work: "工事", spread: "広がり", scope: "自分の分", structure: "つくり", age: building(i) ? "築年数" : "新しさ" }[q]);
-  const FIELD = { cause: "cause", kind: "amountKind", work: "work", spread: "spread", scope: "scopeMode", age: "ageMode" };
   const valueOf = (q, i) => q === "clause" ? S.cleaningClause : q === "structure" ? S.structure : i[FIELD[q]];
   function put(q, v, i) { if (q === "clause") F.setClause(S, v); else if (q === "structure") S.structure = v; else i[FIELD[q]] = v; }
   function answer(q, i) {
@@ -315,7 +330,7 @@
       const v = check(q, m, i, k => draft(k, i)), t = Object.assign({}, i, v);
       if (q !== "amount") t[FIELD[q]] = m;
       if (q === "age") { const p = problem(t); if (p) throw new C.InputError(p); } // 築年数と住んだ期間の食い違いは、その場で伝える
-      Object.assign(i, t);
+      Object.assign(i, t); save(); // 次の画面へ進む前に残す(ここで閉じても消えないように)
     } catch (e) {
       if (!(e instanceof C.InputError)) throw e;
       V.err = e.message; draw();
@@ -424,8 +439,12 @@
     pick() { go("pick"); }, period() { go("when"); },
     tile(t) {
       const mine = S.items.filter(i => i.type === t);
+      V.err = "";
       if (mine.length) { stash[t] = mine; S.items = S.items.filter(i => i.type !== t); }
-      else S.items = S.items.concat(stash[t] || [{ type: t }]); // 押し直したら、前の答えを戻す
+      else {
+        const add = stash[t] || [{ type: t }]; // 押し直したら、前の答えを戻す
+        if (S.items.length + add.length > MAX) V.err = FULL; else S.items = S.items.concat(add);
+      }
       save(); draw();
     },
     toQ: toNext, nextQ(v) { go("q", +v); }, edit(v) { go("q", +v); }, toResult() { go("result"); },
@@ -447,21 +466,22 @@
     unit(u) { V.d = Object.assign({}, V.d, { scopeUnit: u }); draw(); },
     tax(v) { S.tax = v; save(); draw(); },
     commit,
-    again() { const i = here().i; S.items.splice(i + 1, 0, { type: S.items[i].type }); save(); go("q", i + 1); },
+    again() { const i = here().i; if (S.items.length >= MAX) { V.full = FULL; return draw(); } S.items.splice(i + 1, 0, { type: S.items[i].type }); save(); go("q", i + 1); },
     drop() { if (!V.sure) return flip("sure"); S.items.splice(here().i, 1); save(); go("pick", 0, true); },
     more(v) { flip(+v < 0 ? "open" : "open" + v); }, row: flip, full() { flip("full"); },
     todo(v) { S.todo[v] = !S.todo[v]; save(); draw(); },
     copy, toShare() { go("share"); }, hide() { hide = !hide; draw(); }, send,
   };
-  const SH = TaikyoShoot.make({ kg, ki, kbar, ksafe, kwait, period, whenOk, C, F, ph, tx, ui, ico, btn, bar, dock, err, esc, yen, flat, go, draw, here, app,
-    answered: () => S.items.some(i => i.cause || i.clause || i.scopeMode || i.ageMode),
+  const SH = TaikyoShoot.make({ kg, ki, kbar, ksafe, kwait, period, whenOk, C, F, ph, tx, ui, ico, btn, bar, dock, err, esc, yen, flat, go, draw, here, app, own, ko, MAX,
+    // 前の答え(金額だけでも)があるか。same は「この写真から入れたまま、まだ何も答えていない」時の中身
+    answered: same => S.items.some(i => i.amount || i.cause || i.scopeMode || i.ageMode) && JSON.stringify(S.items) !== same,
     use(items, tax) { S.items = items; S.tax = tax; S.photo = true; stash = {}; save(); if (whenOk()) toNext(); else go("when"); },
   });
   Object.assign(VIEW, SH.VIEW); Object.assign(ACT, SH.ACT); Object.assign(PARENT, SH.PARENT);
   const ZU = TaikyoZukan.make({ kg, ki, kbar, ph, ui, btn, esc, go, draw, here, copyText, back: () => ACT.back() });
   Object.assign(VIEW, ZU.VIEW); Object.assign(ACT, ZU.ACT); Object.assign(PARENT, ZU.PARENT);
 
-  app.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b.dataset.v); });
+  app.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && own(ACT, b.dataset.a)) ACT[b.dataset.a](b.dataset.v); });
   app.addEventListener("change", e => { const c = e.target.dataset.c, d = S[e.target.dataset.v]; if (c === "year") d.y = +e.target.value; else if (c === "month") d.m = +e.target.value || null; else return;
     save();
     [["lived", livedNote], ["whengo", whenGo]].forEach(([id, f]) => { const x = document.getElementById(id); if (x) x.innerHTML = f(); });
@@ -481,7 +501,7 @@
     if (top) { scrollTo(0, 0); const t = app.querySelector("h1"); if (t) t.focus({ preventScroll: true }); }
     else if (k) { const el = [...app.querySelectorAll("[data-a]")].find(x => x.dataset.a === k[0] && x.dataset.v === k[1]); if (el) el.focus({ preventScroll: true }); }
   }
-  if (!history.state || !VIEW[history.state.s]) history.replaceState({ s: "home", i: 0, n: 0 }, "");
+  if (!history.state || typeof history.state.s !== "string" || !own(VIEW, history.state.s)) history.replaceState({ s: "home", i: 0, n: 0 }, "");
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   draw(true);
   // 初めて開いた時だけ、読み取りを速くする印(sw.js)を付けるために1回開き直す。何か触った後・途中の人は開き直さない

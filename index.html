@@ -20,7 +20,8 @@
 <meta name="claude:search" content="賃貸の退去費用の見積書を写真で読み取り、質問に答えると国土交通省のガイドラインの考え方で払う目安を計算する道具。最後に参考の金額と管理会社への確認文が出る。">
 <meta name="description" content="退去費用の見積書を写真に撮ると、項目と金額を読み取り、国のガイドラインの考え方で払う金額の目安を計算します。写真も入力もスマホの中だけで使い、外に送りません。">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; manifest-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <style>
 /* ---------- 色・字・形の決まり(ここだけ変えれば全画面が変わる) ---------- */
 :root{
@@ -168,6 +169,7 @@ a{color:inherit}
 .sub-in span{font-size:15px;font-weight:700}
 .tip{display:flex;gap:8px;margin-top:12px;font-size:13px;line-height:1.65;color:var(--sub)}
 .tip::before{content:"";width:6px;border-radius:3px;background:var(--acc);flex:none}
+.tip+.opts{margin-top:12px}
 
 /* 結果の主役 */
 .hero{background:var(--pri-d);color:#fff;border-radius:var(--r-l);padding:22px 18px 18px;box-shadow:0 12px 28px rgba(62,38,196,.28)}
@@ -645,6 +647,9 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;strok
 .k-s2 .k-card h3{margin-bottom:4px}
 .k-s2 .k-note{padding-top:12px}
 .k-s2 .k-note{line-height:1.6}
+/* 読み終わった時に住んだ期間を選んでいたら、下にボタンを出して待つ */
+.k-seen{position:sticky;bottom:0;margin-top:auto}
+.k-s2.fin .k-beam,.k-s2.fin .k-note{display:none}
 .k-app .k-s6 .k-safe,.k-s6 .k-safe{margin-top:16px;padding-bottom:20px}
 .k-miss .k-paper{transform:rotate(-5deg)}
 /* 結果の契約書の質問 */
@@ -860,12 +865,12 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;strok
 <symbol id="m-hikkaki" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 174l32-7M8 187l42-9M30 194l30-7" fill="none" stroke-width="6"/><path d="M90 150l-14 24M132 150l16 20" fill="none"/><ellipse cx="68" cy="178" rx="16" ry="9" fill="#8E7BFF"/><ellipse cx="158" cy="172" rx="16" ry="9" fill="#8E7BFF"/><rect x="50" y="66" width="120" height="90" rx="12" fill="#E9B97A"/><path d="M52 68L30 38h60l20 30zM110 68l18-34h62l-22 34z" fill="#F7D9A8"/></g><path d="M102 70h16v26h-16z" fill="#D6FF4B" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><path d="M178 104c0-7 8-10 8-20 7 10 8 13 8 20a8 8 0 0 1-16 0z" fill="#BFE6FF" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><ellipse cx="72" cy="132" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="148" cy="132" rx="11" ry="7" fill="#FF8FA3"/><circle cx="88" cy="114" r="7.5" fill="#17103A"/><circle cx="132" cy="114" r="7.5" fill="#17103A"/><path d="M98 128q6-8 12 0q6 8 12 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app"><noscript>この道具を使うには、ブラウザの JavaScript をオンにしてください。</noscript></div>
-<script src="src/calc.js"></script>
-<script src="src/flow.js"></script>
-<script src="src/photo.js"></script>
-<script src="src/ocr.js"></script>
-<script src="src/shoot.js"></script>
-<script src="src/zukan.js"></script>
-<script src="src/app.js"></script>
+<script src="src/calc.js?v=92ce3b94f4"></script>
+<script src="src/flow.js?v=96f1b9ad14"></script>
+<script src="src/photo.js?v=c3a96f95ab"></script>
+<script src="src/ocr.js?v=bde521efac"></script>
+<script src="src/shoot.js?v=95572b087c"></script>
+<script src="src/zukan.js?v=ea15be6dbe"></script>
+<script src="src/app.js?v=de2c760ae7"></script>
 </body>
 </html>
