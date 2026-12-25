@@ -123,8 +123,9 @@
     for (let i = 1; i <= 12; i++) m += '<option value="' + i + '"' + (i === d.m ? " selected" : "") + ">" + i + "月</option>";
     return '<div class="k-sels"><select data-c="year" data-v="' + k + '" aria-label="' + label + 'の年">' + o + '</select><select data-c="month" data-v="' + k + '" aria-label="' + label + 'の月">' + m + "</select></div>";
   };
-  const period = () => '<section class="k-card"><h3>入居した月</h3>' + sels("moveIn", "入居") + '</section><section class="k-card"><h3>退去する月(した月)</h3>' + sels("moveOut", "退去") + "</section>" +
-    (S.moveIn.m && S.moveOut.m && !whenOk() ? '<div class="k-err">' + err("退去の年月が、入居より前になっています") + "</div>" : "") +
+  // 年月を選んだ時は、選ぶ欄を作り直さず、この下の期間とボタンだけを書き換える(作り直すと iPhone で選ぶ窓がもう一度開く)
+  const period = () => '<section class="k-card"><h3>入居した月</h3>' + sels("moveIn", "入居") + '</section><section class="k-card"><h3>退去する月(した月)</h3>' + sels("moveOut", "退去") + '</section><div id="lived">' + livedNote() + "</div>";
+  const livedNote = () => (S.moveIn.m && S.moveOut.m && !whenOk() ? '<div class="k-err">' + err("退去の年月が、入居より前になっています") + "</div>" : "") +
     (whenOk() ? '<p class="k-span"><span>住んだ期間</span><b>' + span(Math.floor(lived() / 12), lived() % 12) + "</b></p>" : "");
   // 金額の幅。桁が多いほど字を小さくして、1行に収める
   const range = (lo, hi) => {
@@ -145,6 +146,10 @@
       (open ? '<div class="k-whyin">' + (row.mode === "check" && F.CONTRACT[C.ITEMS[type].kind] && r.status === "ok" ? "<p><b>契約書に「借りた人が払う」と書いてあれば、払うことがあります。</b>書いていない時は、次のとおりです。</p>" : "") + "<p>" + why(r) + "</p>" + [r.status !== "ok" && r.ask && "聞くこと: " + r.ask, r.assume, "国のルール: " + r.ref].filter(Boolean).map(m => "<p>" + tx(m) + "</p>").join("") + (check || !(norm && worn) ? "" : btn("edit", "くわしく直す", "k-fixb", i)) + "</div>" : "") + "</article>";
   }
 
+  const whenGo = () => {
+    const both = S.moveIn.m && S.moveOut.m;
+    return whenOk() ? btn("toPick", S.photo && S.items.length ? "結果を見る" : "次へ", "k-btn lime") : kwait(both ? "年月を|直してください" : !S.moveIn.m ? "入居した月を|選んでください" : "退去する月を|選んでください");
+  };
   const VIEW = {
     home() {
       const n = S.items.length, began = n || S.moveIn.m;
@@ -159,10 +164,8 @@
     },
 
     when() {
-      const both = S.moveIn.m && S.moveOut.m;
       return '<div class="k-app">' + kbar("住んだ期間") + '<h1 class="k-q" tabindex="-1">' + ph("この部屋に、|いつから|いつまで|住みましたか?") + "</h1>" + period() +
-        '<div class="k-qk">' + kg("normal") + "<p>" + ph("だいたいで大丈夫。|契約書に|書いてあります。") + '</p></div><div class="k-grow"></div><div class="k-fix v">' +
-        (whenOk() ? btn("toPick", S.photo && S.items.length ? "結果を見る" : "次へ", "k-btn lime") : kwait(both ? "年月を|直してください" : !S.moveIn.m ? "入居した月を|選んでください" : "退去する月を|選んでください")) + "</div></div>";
+        '<div class="k-qk">' + kg("normal") + "<p>" + ph("だいたいで大丈夫。|契約書に|書いてあります。") + '</p></div><div class="k-grow"></div><div class="k-fix v" id="whengo">' + whenGo() + "</div></div>";
     },
 
     pick() {
@@ -459,21 +462,24 @@
   Object.assign(VIEW, ZU.VIEW); Object.assign(ACT, ZU.ACT); Object.assign(PARENT, ZU.PARENT);
 
   app.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b.dataset.v); });
-  app.addEventListener("change", e => { const c = e.target.dataset.c, d = S[e.target.dataset.v]; if (c === "year") d.y = +e.target.value; else if (c === "month") d.m = +e.target.value || null; else return; save(); draw(); });
+  app.addEventListener("change", e => { const c = e.target.dataset.c, d = S[e.target.dataset.v]; if (c === "year") d.y = +e.target.value; else if (c === "month") d.m = +e.target.value || null; else return;
+    save();
+    [["lived", livedNote], ["whengo", whenGo]].forEach(([id, f]) => { const x = document.getElementById(id); if (x) x.innerHTML = f(); });
+  });
   app.addEventListener("input", e => { const f = e.target.dataset.f; if (f) V.d = Object.assign({}, V.d, { [f]: e.target.value }); });
   app.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && e.target.dataset.f) { e.preventDefault(); commit(); } });
 
   let last = "";
   function draw(top) {
-    const h = here(), f = document.activeElement, keep = f && f.dataset && (f.dataset.a || f.dataset.c) ? f.dataset : null;
-    const k = keep && [keep.a, keep.c, keep.v];
+    const h = here(), f = document.activeElement, keep = f && f.dataset && f.dataset.a ? f.dataset : null; // 選ぶ欄には当て直さない(iPhone で窓が開く)
+    const k = keep && [keep.a, keep.v];
     app.innerHTML = VIEW[h.s](h.i);
     document.body.classList.toggle("hand", !app.querySelector(".k-app"));
     const key = h.s + h.i + (V.now || "");
     app.classList.toggle("still", last === key); last = key; // 同じ問いを描き直すだけのときは、入場の動きをしない
     if (h.s === "share") shot();
     if (top) { scrollTo(0, 0); const t = app.querySelector("h1"); if (t) t.focus({ preventScroll: true }); }
-    else if (k) { const el = [...app.querySelectorAll("[data-a],[data-c]")].find(x => x.dataset.a === k[0] && x.dataset.c === k[1] && x.dataset.v === k[2]); if (el) el.focus({ preventScroll: true }); }
+    else if (k) { const el = [...app.querySelectorAll("[data-a]")].find(x => x.dataset.a === k[0] && x.dataset.v === k[1]); if (el) el.focus({ preventScroll: true }); }
   }
   if (!history.state || !VIEW[history.state.s]) history.replaceState({ s: "home", i: 0, n: 0 }, "");
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
