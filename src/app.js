@@ -72,7 +72,7 @@
     V = {}; draw(true);
   }
   addEventListener("popstate", () => { V = {}; draw(true); });
-  const PARENT = { when: "home", pick: "when", q: "pick", result: "pick", guide: "home", share: "result" };
+  const PARENT = { when: "home", pick: "when", q: "pick", result: "pick", guide: "home", about: "home", share: "result" };
   const parent = s => s === "q" && S.items.length && blank() < 0 ? "result" : s === "result" && S.photo ? "home" : PARENT[s] || "home";
   function here() {
     const st = history.state || { s: "home", i: 0 };
@@ -93,7 +93,7 @@
   const wait = t => '<div class="btn btn--wait">' + one(t) + "</div>";
   const err = m => '<p class="err" role="alert">' + (m ? tx(m) : "") + "</p>";
   const act = (ic, t, small) => '<span class="act__ic">' + ui(ic) + '</span><span class="act__t">' + ph(t) + "<small>" + ph(small) + "</small></span>" + ui("chev");
-  const foot = () => '<footer class="foot"><p>' + tx("入れた内容はこのスマホの中だけで計算します。どこにも送りません。") + "</p><p>" + tx("根拠: 国土交通省「原状回復をめぐるトラブルとガイドライン(再改訂版)」・民法621条") + '</p><p class="foot__a">運営: <a href="https://www.instagram.com/taikyo_mae_check/" target="_blank" rel="noopener">退去まえチェック(Instagram)</a> <a href="licenses.txt" target="_blank" rel="noopener">使っている部品</a></p></footer>';
+  const foot = () => '<footer class="foot"><p>' + tx("入れた内容はこのスマホの中だけで計算します。どこにも送りません。") + "</p><p>" + tx("根拠: 国土交通省「原状回復をめぐるトラブルとガイドライン(再改訂版)」・民法621条") + '</p><p class="foot__a">運営: 福岡グロースパートナー ' + btn("about", "このアプリについて", "ab") + "</p></footer>";
 
   const ST = { ok: "計算できた", max: "多くても", zero: "0円", na: "金額は出せません" };
   const why = r => { const t = r.basis || r.note, k = t.indexOf("。") + 1; return k ? "<b>" + tx(t.slice(0, k)) + "</b>" + tx(t.slice(k)) : tx(t); }; // 1文目が結論
@@ -148,12 +148,12 @@
   const VIEW = {
     home() {
       const n = S.items.length, began = n || S.moveIn.m;
-      return '<div class="k-app k-s1"><div class="k-top">' + kg("normal") + "<span>退去費用チェック</span></div>" +
+      return '<div class="k-app k-s1"><div class="k-top">' + kg("normal") + "<span>タイキョン</span></div>" +
         '<h1 class="k-h1" tabindex="-1">' + ph("見積書を|写真に撮ると、") + "<br><u>" + ph("払う目安が|分かる。") + "</u></h1>" +
         '<div class="k-steps"><span>1 撮る</span><span>2 住んだ期間</span><span>3 結果</span></div>' +
         '<div class="k-hero"><div class="k-shutwrap"><button type="button" class="k-shut" data-a="shoot" aria-label="見積書の写真を撮る・選ぶ">' + ki("cam") + "</button>" + kg("normal", "k-peek") + "</div></div>" +
         '<p class="k-shutlb">' + ph("見積書を|撮る・選ぶ") + '</p><div class="k-pills"><span>無料</span><span>登録なし</span></div>' + ksafe() +
-        (began ? '<div class="k-stack">' + btn("resume", "つづきから", "k-btn line") + "</div>" : "") +
+        (began ? '<div class="k-stack">' + btn("resume", "つづきから", "k-btn line") + "</div>" : "") + ZU.entry() +
         '<div class="k-ctr">' + btn("start", "手で入れる", "k-txt") + btn("guide", "早見表", "k-txt") + "</div>" +
         (began ? '<div class="k-ctr">' + btn("reset", ph(V.sure ? "もう一度押すと、|答えを消してはじめます" : "新しくはじめる"), "k-txt") + "</div>" : "") + kfoot() + "</div>";
     },
@@ -232,6 +232,15 @@
         '<h2 class="sec">やること</h2><section class="todo">' + F.CHECKLIST.map((g, gi) => '<div class="todo__g"><h3 class="todo__k">' + esc(g[0]) + "</h3>" + g[1].map((x, i) => '<button type="button" class="todo__i" role="checkbox" data-a="todo" data-v="' + gi + "-" + i + '" aria-checked="' + !!S.todo[gi + "-" + i] + '"><i>' + ui("check") + "</i><span>" + tx(x) + "</span></button>").join("") + "</div>").join("") + "</section>" +
         '<h2 class="sec">立会いで使える一言</h2>' + F.PHRASES.map(p => '<div class="say"><p class="say__v">「' + tx(p) + "」</p></div>").join("") + foot() + "</div>" +
         dock("", btn(S.items.length ? "resume" : "start", one("見積書を|チェックする"), "btn btn--pri"));
+    },
+    about() {
+      const sec = (h, ...ps) => '<h2 class="sec">' + h + '</h2><section class="todo about">' + ps.map(p => "<p>" + p + "</p>").join("") + "</section>";
+      const link = (u, t) => '<a href="' + u + '" target="_blank" rel="noopener">' + t + "</a>";
+      return bar("このアプリについて") + '<div class="body"><h1 class="h2" tabindex="-1">タイキョン</h1><p class="lead">' + ph("退去費用の見積書を見て、|払う目安を計算します。") + "</p>" +
+        sec("運営", "福岡グロースパートナー", '<span class="foot__a">' + link("https://www.instagram.com/taikyo_mae_check/", "Instagram(退去まえチェック)") + "</span>") +
+        sec("計算のもと", tx("国土交通省「原状回復をめぐるトラブルとガイドライン(再改訂版)」・民法621条"), ph("金額は|目安です。|最後は、|契約の内容と|部屋の状態で|決まります。")) +
+        sec("写真と入れた内容", ph("このスマホの中だけで|使います。|どこにも|送りません。")) +
+        sec("ソフトの使用条件", '<span class="foot__a">' + link("licenses.txt", "使用条件を見る") + "</span>") + "</div>";
     },
   };
 
@@ -343,7 +352,7 @@
     const ink = col("--ink"), sub = col("--sub"), pri = col("--vio-d"), pct = v => { const n = Q.billed ? v / Q.billed * 100 : 0; return n > 0 && n < 1 ? "1%未満" : Math.round(n) + "%"; };
     c.fillStyle = col("--vio"); c.fillRect(0, 0, 1080, 1350);
     if (im) c.drawImage(im, 790, 151, 220, 264);
-    text("退去費用チェック", 64, 122, 38, 800, "#fff");
+    text("タイキョン|退去費用をパッと確認", 64, 122, 38, 800, "#fff");
     text("退去の見積書、", 64, 250, 78, 800, "#fff"); text("チェックしてみた。", 64, 352, 78, 800, "#fff");
     box(64, 412, 952, 668, 48, "#fff");
     text("見積書の合計", 116, 510, 38, 700, sub);
@@ -381,8 +390,7 @@
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   }
 
-  async function copy() {
-    const text = C.inquiryText(F.quick(S).result);
+  async function copyText(text) {
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
       const t = document.createElement("textarea");
@@ -390,6 +398,10 @@
       try { ok = document.execCommand("copy"); } catch (x) { /* 下で全文を開く */ }
       t.remove();
     }
+    return ok;
+  }
+  async function copy() {
+    const ok = await copyText(C.inquiryText(F.quick(S).result));
     if (here().s !== "result") return;
     const v = V;
     if (ok) { v.copied = true; draw(); setTimeout(() => { if (V === v) { v.copied = false; draw(); } }, 2500); }
@@ -404,7 +416,7 @@
     start() { S.photo = false; save(); go(whenOk() ? "pick" : "when"); },
     resume() { if (!whenOk()) go("when"); else if (!S.items.length) go("pick"); else toNext(); },
     reset() { if (!V.sure) return flip("sure"); S = Object.assign(fresh(), { todo: S.todo }); stash = {}; save(); go("when"); },
-    guide() { go("guide"); },
+    guide() { go("guide"); }, about() { go("about"); },
     toPick() { if (S.photo && S.items.length) toNext(); else go("pick"); },
     pick() { go("pick"); }, period() { go("when"); },
     tile(t) {
@@ -443,6 +455,8 @@
     use(items, tax) { S.items = items; S.tax = tax; S.photo = true; stash = {}; save(); if (whenOk()) toNext(); else go("when"); },
   });
   Object.assign(VIEW, SH.VIEW); Object.assign(ACT, SH.ACT); Object.assign(PARENT, SH.PARENT);
+  const ZU = TaikyoZukan.make({ kg, ki, kbar, ph, ui, btn, esc, go, draw, here, copyText, back: () => ACT.back() });
+  Object.assign(VIEW, ZU.VIEW); Object.assign(ACT, ZU.ACT); Object.assign(PARENT, ZU.PARENT);
 
   app.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && ACT[b.dataset.a]) ACT[b.dataset.a](b.dataset.v); });
   app.addEventListener("change", e => { const c = e.target.dataset.c, d = S[e.target.dataset.v]; if (c === "year") d.y = +e.target.value; else if (c === "month") d.m = +e.target.value || null; else return; save(); draw(); });

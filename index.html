@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>退去費用チェック|見積書を写真に撮ると、払う目安が分かる</title>
+<title>タイキョン|退去費用をパッと確認</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="退去費用チェック|見積書を写真に撮ると、払う目安が分かる">
+<meta property="og:title" content="タイキョン|退去費用をパッと確認">
 <meta property="og:description" content="見積書を写真に撮ると、国のガイドラインの考え方で払う目安が分かります。写真は外に送りません。無料・登録なし。">
 <meta property="og:url" content="https://familysofficejp-ctrl.github.io/taikyo-checker/">
 <meta property="og:image" content="https://familysofficejp-ctrl.github.io/taikyo-checker/ogp.png">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5B3DF5">
-<meta name="apple-mobile-web-app-title" content="退去費用チェック">
+<meta name="apple-mobile-web-app-title" content="タイキョン">
 <meta name="claude:search" content="賃貸の退去費用の見積書を写真で読み取り、質問に答えると国土交通省のガイドラインの考え方で払う目安を計算する道具。最後に参考の金額と管理会社への確認文が出る。">
 <meta name="description" content="退去費用の見積書を写真に撮ると、項目と金額を読み取り、国のガイドラインの考え方で払う金額の目安を計算します。写真も入力もスマホの中だけで使い、外に送りません。">
 <meta name="robots" content="noindex">
@@ -422,6 +422,8 @@ textarea.letter{display:block;width:100%;min-height:260px;border:0;resize:vertic
 .item__o .item__why b{font-weight:800}
 .item__o .more__in{padding-top:8px}
 .foot__a a{display:inline-flex;align-items:center;min-height:48px}
+.foot__a .ab{min-height:48px;padding:0 6px;border:0;background:none;font:inherit;color:inherit;text-decoration:underline}
+.about p + p{margin-top:8px}
 .facts{padding:0;list-style:none}
 .q>.seg{margin-top:10px}
 .item__o .more{justify-content:flex-start}
@@ -653,6 +655,88 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;strok
 .k-foot{line-height:1.7}
 .k-law+.k-foot{margin-top:8px}
 .k-shutwrap{--d:clamp(140px,46vw,208px)}
+/* ---- 図鑑で足す部品(z-) ---- */
+/* 1 最初の画面の入口 */
+.k-app .z-entry{display:flex;align-items:center;gap:10px;margin:12px 20px 0;min-height:60px;padding:8px 12px 8px 10px;border-radius:18px;background:var(--vio-d);color:#fff;text-align:left}
+.z-entry .trio{display:flex;flex:none}
+.z-entry .trio svg{width:clamp(32px,calc(var(--u)*10.3),40px);height:clamp(32px,calc(var(--u)*10.3),40px);margin-right:-12px}
+.z-entry .trio svg:last-child{margin-right:0}
+.z-entry .tx{flex:1;min-width:0;line-height:1.3}
+.z-entry .tx b{display:block;font-size:clamp(14px,calc(var(--u)*4.1),16px);font-weight:800;white-space:nowrap}
+.z-entry .tx small{display:block;font-size:13px;font-weight:700;color:var(--lime)}
+.z-entry>svg{width:20px;height:20px;flex:none}
+
+/* 2 一覧 */
+.z-head{padding:0 24px 16px;display:flex;align-items:flex-end;gap:12px}
+.z-head .l{flex:1;min-width:0}
+.z-count{font-weight:800;font-size:15px;display:flex;align-items:baseline;gap:6px}
+.z-count b{font-family:var(--fn);font-size:44px;line-height:1;color:var(--lime)}
+.z-prog{height:12px;border-radius:999px;background:var(--vio-d);margin-top:10px;overflow:hidden}
+.z-prog i{display:block;height:100%;border-radius:999px;background:var(--lime)}
+.z-head>svg{width:58px;height:70px;flex:none;margin-bottom:-4px}
+.z-list{padding:14px 12px 14px}
+.z-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k-app .z-card{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:8px 2px 9px;border-radius:var(--r-card);background:var(--soft);color:var(--ink);border:2px solid var(--soft)}
+.z-card svg{width:clamp(60px,calc(var(--u)*19.5),78px);height:clamp(60px,calc(var(--u)*19.5),78px);display:block}
+.z-card b{font-size:13px;font-weight:800;line-height:1.3;margin-top:3px;white-space:nowrap}
+.z-tag{font-style:normal;font-size:13px;font-weight:800;line-height:1;border-radius:999px;padding:5px 10px;margin-top:5px;white-space:nowrap}
+.z-tag.o{background:var(--vio);color:#fff}
+.z-tag.j{background:var(--key);color:var(--ink)}
+.z-card.yet{background:#fff;border:2px dashed #CFC8EE}
+.z-card.yet svg{filter:brightness(0);opacity:.2}
+.z-card.yet b{color:var(--sub)}
+.z-tag.q{background:#fff;color:var(--sub);box-shadow:inset 0 0 0 1.5px #CFC8EE}
+.z-list .k-btn{margin-top:12px;flex:none}
+
+/* 3 クイズ */
+.z-stage{position:relative;display:grid;place-items:center;padding:4px 0 0}
+.z-stage::before{content:"";position:absolute;left:50%;top:50%;width:clamp(176px,calc(var(--u)*60),236px);height:clamp(176px,calc(var(--u)*60),236px);transform:translate(-50%,-48%);border-radius:50%;background:var(--vio-l)}
+.z-stage svg{position:relative;width:clamp(150px,calc(var(--u)*50),196px);height:clamp(150px,calc(var(--u)*50),196px)}
+.z-name{text-align:center;margin-top:8px;line-height:1.3;position:relative}
+.z-name b{display:block;font-size:26px;font-weight:800;letter-spacing:.02em}
+.z-name span{display:inline-block;font-size:13px;font-weight:700;background:var(--vio-d);border-radius:999px;padding:4px 12px;margin-top:4px}
+.z-q{position:relative;margin:26px 20px 0;background:#fff;color:var(--ink);border-radius:22px;padding:18px 18px 18px;text-align:center}
+.z-q::before{content:"";position:absolute;left:50%;top:-10px;margin-left:-11px;border:11px solid transparent;border-top:0;border-bottom-color:#fff}
+.z-q p{font-size:clamp(19px,calc(var(--u)*5.6),22px);font-weight:800;line-height:1.5}
+.z-ask{text-align:center;font-size:16px;font-weight:700;margin-top:24px}
+.z-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 20px 0}
+.k-app .z-ans{display:grid;place-items:center;text-align:center;padding:0 8px;min-height:96px;border-radius:22px;background:var(--lime);color:var(--ink);font-size:clamp(20px,calc(var(--u)*6),24px);font-weight:800;box-shadow:0 6px 0 var(--vio-d)}
+.z-s3 .k-talk{margin-top:auto;padding:22px 20px 22px}
+
+/* 4 仲間になった */
+.z-win{position:relative;display:grid;place-items:center;height:clamp(168px,calc(var(--u)*50),196px);overflow:hidden;flex:none}
+.z-rays{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:repeating-conic-gradient(from -6deg,rgba(214,255,75,.55) 0 12deg,rgba(214,255,75,0) 12deg 30deg);-webkit-mask:radial-gradient(circle,#000 22%,transparent 62%);mask:radial-gradient(circle,#000 22%,transparent 62%)}
+.z-win svg{position:relative;width:clamp(150px,calc(var(--u)*44),172px);height:clamp(150px,calc(var(--u)*44),172px)}
+.z-wt{text-align:center;font-size:clamp(24px,calc(var(--u)*7.4),29px);line-height:1.3;font-weight:800;padding:2px 16px 14px}
+.z-wt u{text-decoration:none;color:var(--lime)}
+.z-s4 .k-talk{padding:0 20px 16px}
+.z-ver{display:flex;align-items:center;gap:10px}
+.z-ver svg{width:34px;height:34px;flex:none;border-radius:50%;background:var(--vio);color:#fff;padding:7px;stroke-width:3.2}
+.z-ver b{font-size:clamp(19px,calc(var(--u)*5.5),21px);font-weight:800;line-height:1.35}
+.z-facts{margin-top:12px}
+.z-facts div{padding:10px 0;border-top:1.5px solid var(--line)}
+.z-facts dt{font-size:13px;font-weight:800;color:var(--vio-d)}
+.z-facts dd{font-size:16px;font-weight:600;line-height:1.5}
+.z-facts .do{border-top:0;background:var(--max-bg);border-radius:14px;padding:10px 14px;margin-top:2px}
+.z-facts .do dt{color:var(--max)}
+.z-facts .do dd{font-weight:800}
+.z-s4 .k-sheet .k-btn{margin-top:14px;flex:none}
+.z-s4 .z-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.z-s4 .k-txt{color:var(--ink)}
+/* アプリに入れる時に足した物 */
+.k-app{--u:1vw;--vio-l:#6F54FF}
+.z-grid{list-style:none;margin:0}
+.k-app .z-entry{width:calc(100% - 40px)}
+.z-entry .tx{white-space:nowrap}
+.z-note{text-align:center;font-size:13px;font-weight:600;line-height:1.6;color:var(--sub);padding:10px 8px 2px}
+.z-ver.j svg{background:var(--key);color:var(--ink)}
+.z-s4 .k-bar .k-per{margin-left:auto}
+.z-ans:active{transform:translateY(4px);box-shadow:0 2px 0 var(--vio-d)}
+@keyframes z-pop{0%{transform:scale(.3) rotate(-14deg)}60%{transform:scale(1.14) rotate(5deg)}100%{transform:none}}
+@keyframes z-turn{from{transform:rotate(-50deg);opacity:0}to{transform:none;opacity:1}}
+.z-s4.new .z-win svg{animation:z-pop .55s cubic-bezier(.3,1.3,.5,1) both}
+.z-s4.new .z-rays{animation:z-turn .8s ease-out both}
+@media (prefers-reduced-motion:reduce){.z-s4.new .z-win svg,.z-s4.new .z-rays{animation:none}}
 </style>
 </head>
 <body class="vio">
@@ -761,6 +845,19 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;strok
 <symbol id="k-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
 <symbol id="k-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="k-doc" viewBox="0 0 158 206"><g stroke="#C9C4DC" stroke-width="6" stroke-linecap="round"><path d="M52 30h54" stroke="#17103A"/><path d="M20 64h70M118 64h20M20 88h58M118 88h20M20 112h74M118 112h20M20 136h50M118 136h20"/><path d="M20 172h36M100 172h38" stroke="#17103A"/></g></symbol>
+<!-- 請求モンスター図鑑の12体 -->
+<symbol id="m-housekurin" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="70" cy="180" rx="16" ry="9" fill="#8E7BFF"/><ellipse cx="130" cy="180" rx="16" ry="9" fill="#8E7BFF"/><rect x="38" y="84" width="124" height="92" rx="16" fill="#BFE6FF"/><path d="M100 26L186 98H14z" fill="#8E7BFF"/><circle cx="134" cy="52" r="17" fill="#fff"/><circle cx="158" cy="76" r="12" fill="#fff"/><circle cx="112" cy="36" r="11" fill="#fff"/></g><path d="M38 22l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#D6FF4B" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><path d="M128 48q4-6 10-6" fill="none" stroke="#BFE6FF" stroke-width="5" stroke-linecap="round"/><ellipse cx="62" cy="146" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="138" cy="146" rx="11" ry="7" fill="#FF8FA3"/><circle cx="78" cy="128" r="7.5" fill="#17103A"/><circle cx="122" cy="128" r="7.5" fill="#17103A"/><path d="M86 142h28a14 14 0 0 1-28 0z" fill="#17103A" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><path d="M93 152q7-5 14 0a12 12 0 0 1-14 0z" fill="#FF8FA3"/></symbol>
+<symbol id="m-kabegamin" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><g fill="none"><path d="M168 63l2-9M181 73l8-8M188 92h5M181 111l8 8"/></g><circle cx="162" cy="92" r="20" fill="#FFC93C"/><path d="M40 48h104v120a12 12 0 0 1-12 12H76L40 150z" fill="#BDF2D5"/></g><path d="M144 62v84L92 52h52z" fill="#F3FCEB"/><g fill="#7FD6AC"><circle cx="62" cy="76" r="5"/><circle cx="60" cy="138" r="5"/><circle cx="118" cy="158" r="5"/><circle cx="88" cy="164" r="5"/></g><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M40 48h104v120a12 12 0 0 1-12 12H76L40 150z" fill="none"/><path d="M40 150h24a12 12 0 0 1 12 12v18z" fill="#7FD6AC"/><rect x="26" y="16" width="132" height="40" rx="20" fill="#7FD6AC"/><path d="M46 36a6 6 0 1 0 6-6" fill="none" stroke-width="5"/></g><ellipse cx="62" cy="116" rx="10" ry="6.5" fill="#FF8FA3"/><ellipse cx="124" cy="116" rx="10" ry="6.5" fill="#FF8FA3"/><circle cx="76" cy="98" r="7.5" fill="#17103A"/><circle cx="112" cy="98" r="7.5" fill="#17103A"/><path d="M84 112q10 10 20 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="m-kagikaeru" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#9BE27A"><ellipse cx="48" cy="176" rx="26" ry="12"/><ellipse cx="152" cy="176" rx="26" ry="12"/><ellipse cx="100" cy="122" rx="74" ry="58"/><circle cx="60" cy="58" r="27"/><circle cx="140" cy="58" r="27"/></g><path d="M38 80q22 16 44-2M162 80q-22 16-44-2" fill="#9BE27A"/><ellipse cx="100" cy="124" rx="60" ry="40" fill="#9BE27A"/><g stroke="#17103A" stroke-width="6"><circle cx="60" cy="58" r="14" fill="#fff"/><circle cx="140" cy="58" r="14" fill="#fff"/></g><circle cx="62" cy="60" r="7" fill="#17103A"/><circle cx="138" cy="60" r="7" fill="#17103A"/><ellipse cx="100" cy="146" rx="34" ry="27" fill="#F4FFD6" stroke="#17103A" stroke-width="6"/><path d="M100 132a9 9 0 0 1 5 16.5l3 13.5h-16l3-13.5a9 9 0 0 1 5-16.5z" fill="#17103A"/><ellipse cx="42" cy="112" rx="10" ry="6.5" fill="#FF8FA3"/><ellipse cx="158" cy="112" rx="10" ry="6.5" fill="#FF8FA3"/><path d="M66 98q34 20 68 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="m-araguma" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="170" cy="78" rx="15" ry="34" transform="rotate(24 170 78)" fill="#C9C3D9"/><path d="M166 52l22 10M160 72l24 11" fill="none" stroke-width="8" stroke="#6F6790"/><ellipse cx="170" cy="78" rx="15" ry="34" transform="rotate(24 170 78)" fill="none"/><circle cx="58" cy="36" r="16" fill="#C9C3D9"/><circle cx="134" cy="36" r="16" fill="#C9C3D9"/><ellipse cx="96" cy="72" rx="52" ry="44" fill="#C9C3D9"/></g><circle cx="58" cy="37" r="6" fill="#FF8FA3"/><circle cx="134" cy="37" r="6" fill="#FF8FA3"/><ellipse cx="74" cy="72" rx="19" ry="14" transform="rotate(-14 74 72)" fill="#6F6790"/><ellipse cx="118" cy="72" rx="19" ry="14" transform="rotate(14 118 72)" fill="#6F6790"/><circle cx="76" cy="72" r="8" fill="#fff"/><circle cx="116" cy="72" r="8" fill="#fff"/><circle cx="77" cy="73" r="4.5" fill="#17103A"/><circle cx="115" cy="73" r="4.5" fill="#17103A"/><ellipse cx="96" cy="92" rx="17" ry="12" fill="#fff"/><ellipse cx="96" cy="86" rx="6" ry="4.5" fill="#17103A"/><path d="M88 95q8 7 16 0" fill="none" stroke="#17103A" stroke-width="5" stroke-linecap="round"/><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="106" width="164" height="72" rx="18" fill="#fff"/><path d="M34 152h124" fill="none"/><path d="M40 166h112" fill="none" stroke-width="5" stroke="#C9C3D9"/><ellipse cx="54" cy="108" rx="15" ry="11" fill="#C9C3D9"/><ellipse cx="138" cy="108" rx="15" ry="11" fill="#C9C3D9"/><circle cx="22" cy="60" r="13" fill="#BFE6FF"/><circle cx="34" cy="30" r="8" fill="#BFE6FF"/></g><circle cx="158" cy="126" r="5" fill="#D6FF4B" stroke="#17103A" stroke-width="4"/></symbol>
+<symbol id="m-hekomin" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="8" width="156" height="24" rx="12" fill="#fff"/><rect x="30" y="28" width="140" height="20" rx="8" fill="#8E7BFF"/><rect x="86" y="44" width="28" height="58" rx="8" fill="#8E7BFF"/><ellipse cx="60" cy="182" rx="15" ry="8" fill="#D99B5C"/><ellipse cx="140" cy="182" rx="15" ry="8" fill="#D99B5C"/><path d="M26 88h36q38 40 76 0h36a14 14 0 0 1 14 14v62a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14v-62a14 14 0 0 1 14-14z" fill="#F2C48D"/></g><g fill="none" stroke="#D99B5C" stroke-width="5" stroke-linecap="round"><path d="M26 108h20M150 106h24M28 164h30M132 166h40"/></g><path d="M66 70l-10-8M134 70l10-8" fill="none" stroke="#17103A" stroke-width="5" stroke-linecap="round"/><ellipse cx="54" cy="150" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="146" cy="150" rx="11" ry="7" fill="#FF8FA3"/><path d="M66 136q9-10 18 0M116 136q9-10 18 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="152" rx="8" ry="7" fill="#17103A"/></symbol>
+<symbol id="m-denkiyaken" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M40 62C10 60 6 100 26 112c-14 24 8 46 30 38h20V62z" fill="#8C86A8"/><path d="M146 150c26 4 34-20 20-34" fill="none"/><rect x="150" y="92" width="34" height="26" rx="8" fill="#FFC93C"/><path d="M160 92V78M174 92V78" fill="none"/><ellipse cx="78" cy="184" rx="14" ry="8" fill="#BFE6FF"/><ellipse cx="124" cy="184" rx="14" ry="8" fill="#BFE6FF"/><rect x="50" y="30" width="102" height="150" rx="18" fill="#DDF3FF"/><path d="M50 128h102" fill="none"/><path d="M136 142v20" fill="none" stroke-width="6"/><path d="M58 30C34 24 22 50 34 78c14 4 26-6 30-22z" fill="#8E7BFF"/><path d="M144 30c24-6 36 20 24 48-14 4-26-6-30-22z" fill="#8E7BFF"/></g><ellipse cx="72" cy="100" rx="10" ry="6.5" fill="#FF8FA3"/><ellipse cx="130" cy="100" rx="10" ry="6.5" fill="#FF8FA3"/><circle cx="82" cy="78" r="7.5" fill="#17103A"/><circle cx="120" cy="78" r="7.5" fill="#17103A"/><ellipse cx="101" cy="90" rx="8" ry="6" fill="#17103A"/><path d="M89 100q6 8 12 0q6 8 12 0" fill="none" stroke="#17103A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 106h10v6a5 5 0 0 1-10 0z" fill="#FF8FA3" stroke="#17103A" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="m-gabyon" viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="20" ry="6" fill="#17103A"/><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M90 138h20l-6 44a4 4 0 0 1-8 0z" fill="#E6E3F2"/><path d="M66 34C70 66 62 96 54 118h92C138 96 130 66 134 34z" fill="#FF7E8E"/><rect x="34" y="112" width="132" height="28" rx="14" fill="#E8546E"/><ellipse cx="100" cy="32" rx="52" ry="18" fill="#FF9DAA"/><path d="M30 158q-12 10-6 24M170 158q12 10 6 24" fill="none" stroke-width="5"/></g><path d="M70 30q10-8 28-9" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/><ellipse cx="74" cy="98" rx="9" ry="6" fill="#FFD0D8"/><ellipse cx="126" cy="98" rx="9" ry="6" fill="#FFD0D8"/><circle cx="84" cy="78" r="7.5" fill="#17103A"/><circle cx="116" cy="78" r="7.5" fill="#17103A"/><path d="M91 90h18a9 9 0 0 1-18 0z" fill="#17103A" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="m-yanimoku" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="#E8C766"><circle cx="172" cy="36" r="12"/><path d="M92 188C62 172 108 152 82 134 38 132 22 86 56 68 54 32 102 16 124 44c38-8 64 30 40 58 14 34-24 56-46 40 6 22 2 38-26 46z"/></g><path d="M52 86q4-18 20-22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/><ellipse cx="66" cy="110" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="140" cy="110" rx="11" ry="7" fill="#FF8FA3"/><path d="M72 90h20M114 90h20" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/><path d="M74 91a8 8 0 0 0 16 0zM116 91a8 8 0 0 0 16 0z" fill="#17103A"/><circle cx="103" cy="112" r="7" fill="none" stroke="#17103A" stroke-width="6"/><path d="M160 128c0-8 10-12 10-22 8 10 10 14 10 22a10 10 0 0 1-20 0z" fill="#BFE6FF" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="m-kabimoko" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" fill="#8FC9BE"><ellipse cx="72" cy="186" rx="15" ry="8"/><ellipse cx="128" cy="186" rx="15" ry="8"/><circle cx="100" cy="56" r="26"/><circle cx="140" cy="72" r="26"/><circle cx="156" cy="112" r="26"/><circle cx="136" cy="150" r="26"/><circle cx="100" cy="164" r="26"/><circle cx="64" cy="150" r="26"/><circle cx="44" cy="112" r="26"/><circle cx="60" cy="72" r="26"/></g><circle cx="100" cy="110" r="56" fill="#8FC9BE"/><g fill="#5FA89B"><circle cx="56" cy="80" r="6"/><circle cx="150" cy="96" r="5"/><circle cx="68" cy="156" r="5"/><circle cx="134" cy="158" r="7"/><circle cx="112" cy="62" r="4"/></g><path d="M146 44c0-12 14-18 14-34 12 16 14 22 14 34a14 14 0 0 1-28 0z" fill="#BFE6FF" stroke="#17103A" stroke-width="6" stroke-linejoin="round"/><path d="M30 40c0-7 8-10 8-20 7 10 8 13 8 20a8 8 0 0 1-16 0z" fill="#BFE6FF" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><ellipse cx="66" cy="124" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="134" cy="124" rx="11" ry="7" fill="#FF8FA3"/><circle cx="80" cy="104" r="7.5" fill="#17103A"/><circle cx="120" cy="104" r="7.5" fill="#17103A"/><path d="M90 122q5-7 10 0q5 7 10 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-shiminoko" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M36 128C12 106 40 78 64 92c10-26 58-28 70-2 30-14 62 14 40 40 22 22-8 50-34 34-14 26-56 24-68 2-30 12-58-14-36-38z" fill="#DFA26B"/><path d="M120 60l-8 30" fill="none" stroke-width="22"/></g><path d="M120 60l-9 34" fill="none" stroke="#DFA26B" stroke-width="9" stroke-linecap="round"/><g transform="translate(144 42) rotate(-35)" stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M26-12h8a12 12 0 0 1 0 24h-8" fill="none"/><rect x="-28" y="-24" width="56" height="48" rx="10" fill="#fff"/><path d="M6-22v44" stroke="#8E7BFF" stroke-width="9" stroke-linecap="butt"/><rect x="-28" y="-24" width="56" height="48" rx="10" fill="none"/><ellipse cx="-27" cy="0" rx="8" ry="21" fill="#DFA26B"/></g><circle cx="24" cy="78" r="8" fill="#DFA26B" stroke="#17103A" stroke-width="6"/><circle cx="182" cy="184" r="7" fill="#DFA26B" stroke="#17103A" stroke-width="6"/><path d="M56 112q6-12 18-12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/><ellipse cx="62" cy="148" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="132" cy="148" rx="11" ry="7" fill="#FF8FA3"/><circle cx="76" cy="130" r="7.5" fill="#17103A"/><path d="M108 132q9-10 18 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/><path d="M86 144q11 9 22 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/><path d="M94 148h10v7a5 5 0 0 1-10 0z" fill="#FF8FA3" stroke="#17103A" stroke-width="4" stroke-linejoin="round"/></symbol>
+<symbol id="m-aburagin" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M84 20C84 20 34 82 34 114a50 50 0 0 0 100 0C134 82 84 20 84 20z" fill="#FFA94D"/><circle cx="160" cy="54" r="10" fill="#FFA94D"/><circle cx="176" cy="92" r="7" fill="#FFA94D"/><circle cx="22" cy="64" r="7" fill="#FFA94D"/><rect x="140" y="144" width="52" height="18" rx="9" fill="#8E7BFF"/><path d="M14 142h140l-8 36a12 12 0 0 1-12 9H34a12 12 0 0 1-12-9z" fill="#6F6790"/></g><path d="M56 96q4-22 20-38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><ellipse cx="56" cy="124" rx="10" ry="6.5" fill="#FF8FA3"/><ellipse cx="112" cy="124" rx="10" ry="6.5" fill="#FF8FA3"/><path d="M60 106q8-10 16 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round"/><circle cx="102" cy="104" r="7.5" fill="#17103A"/><path d="M74 118h20a10 10 0 0 1-20 0z" fill="#17103A" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="m-hikkaki" viewBox="0 0 200 200"><g stroke="#17103A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 174l32-7M8 187l42-9M30 194l30-7" fill="none" stroke-width="6"/><path d="M90 150l-14 24M132 150l16 20" fill="none"/><ellipse cx="68" cy="178" rx="16" ry="9" fill="#8E7BFF"/><ellipse cx="158" cy="172" rx="16" ry="9" fill="#8E7BFF"/><rect x="50" y="66" width="120" height="90" rx="12" fill="#E9B97A"/><path d="M52 68L30 38h60l20 30zM110 68l18-34h62l-22 34z" fill="#F7D9A8"/></g><path d="M102 70h16v26h-16z" fill="#D6FF4B" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><path d="M178 104c0-7 8-10 8-20 7 10 8 13 8 20a8 8 0 0 1-16 0z" fill="#BFE6FF" stroke="#17103A" stroke-width="5" stroke-linejoin="round"/><ellipse cx="72" cy="132" rx="11" ry="7" fill="#FF8FA3"/><ellipse cx="148" cy="132" rx="11" ry="7" fill="#FF8FA3"/><circle cx="88" cy="114" r="7.5" fill="#17103A"/><circle cx="132" cy="114" r="7.5" fill="#17103A"/><path d="M98 128q6-8 12 0q6 8 12 0" fill="none" stroke="#17103A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="app"><noscript>この道具を使うには、ブラウザの JavaScript をオンにしてください。</noscript></div>
 <script src="src/calc.js"></script>
@@ -768,6 +865,7 @@ svg.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;strok
 <script src="src/photo.js"></script>
 <script src="src/ocr.js"></script>
 <script src="src/shoot.js"></script>
+<script src="src/zukan.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

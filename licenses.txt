@@ -1,4 +1,4 @@
-退去費用チェックが使っている部品と、その使用条件
+タイキョンが使っている部品と、その使用条件
 
 1. PP-OCRv6 small(文字のある場所を探す部品と、文字を読む部品。どちらも ONNX 形式に変換した物) / PaddlePaddle / Apache License 2.0
    https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det

@@ -1,6 +1,6 @@
 // 読み取りの部品(約30MB)を1回だけ取り、2回目からはスマホの中の物を使う。画面は新しい物を先に取り、電波が無い時だけ保存した物を出す
 const PARTS = "taikyo-parts-3", PAGE = "taikyo-page-1", MINE = [PARTS, PAGE];
-const SHELL = ["./", "src/calc.js", "src/flow.js", "src/photo.js", "src/ocr.js", "src/shoot.js", "src/app.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "manifest.webmanifest", "licenses.txt", "licenses-onnxruntime.txt"];
+const SHELL = ["./", "src/calc.js", "src/flow.js", "src/photo.js", "src/ocr.js", "src/shoot.js", "src/zukan.js", "src/app.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "manifest.webmanifest", "licenses.txt", "licenses-onnxruntime.txt"];
 self.addEventListener("install", e => e.waitUntil(caches.open(PAGE).then(c => c.addAll(SHELL.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
   .then(k => Promise.all(k.filter(n => n.startsWith("taikyo-") && !MINE.includes(n)).map(n => caches.delete(n)))).then(() => self.clients.claim())));
